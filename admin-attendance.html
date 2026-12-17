@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Attendance | Attendify Admin</title>
+
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="admin-attendance.css" />
+  </head>
+
+  <body>
+   <!-- =====================================================
+         APP
+    ====================================================== -->
+    <div class="app">
+      <!-- =================================================
+           SIDEBAR
+      ================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+
+            <p>Administrator Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="admin.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-attendance.html" class="nav-item active" id="attendanceNav">
+            <span class="nav-icon">◷</span>
+            <span>Attendance</span>
+          </a>
+
+          <a href="admin-employees.html" class="nav-item" id="employeesNav">
+            <span class="nav-icon">◎</span>
+            <span>Employees</span>
+          </a>
+
+          <a href="admin-schedules.html" class="nav-item" id="schedulesNav">
+            <span class="nav-icon">▣</span>
+            <span>Schedules</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+
+          <a href="#" class="nav-item" id="reportsNav">
+            <span class="nav-icon">▤</span>
+            <span>Reports</span>
+          </a>
+
+          <a href="#" class="nav-item" id="settingsNav">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong> Need help? </strong>
+
+              <p>Contact system support.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span> Sign Out </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =========================================================
+         MAIN CONTENT
+    ========================================================== -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span> Administrator Portal </span>
+          </div>
+
+          <div class="header-actions">
+            <button
+              class="notification-button"
+              id="notificationButton"
+              aria-label="Notifications"
+            >
+              
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="adminAvatar">SA</div>
+
+              <div class="profile-info">
+                <strong id="headerAdminName"> System Administrator </strong>
+                <span id="headerAdminRole"> Administrator </span>
+              </div>
+
+              <span class="profile-arrow"> ▾ </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- =====================================================
+             PAGE CONTENT
+        ====================================================== -->
+        <div class="content-container attendance-page">
+          <!-- PAGE INTRO -->
+          <section class="page-intro">
+            <div>
+              <span class="page-eyebrow">ADMINISTRATION</span>
+
+              <h1>Attendance</h1>
+
+              <p>
+                Monitor employee attendance records, verification status, and
+                daily time-in activity.
+              </p>
+            </div>
+
+            <div class="page-date-card">
+              <span>Today</span>
+              <strong id="currentDate">--</strong>
+            </div>
+          </section>
+
+          <!-- =================================================
+                 SUMMARY CARDS
+            ================================================== -->
+          <section class="attendance-summary">
+            <div class="attendance-stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Total Records</span>
+
+                <div class="stat-icon blue">✓</div>
+              </div>
+
+              <strong class="stat-number" id="totalRecords">0</strong>
+
+              <span class="stat-description"> Attendance records </span>
+            </div>
+
+            <div class="attendance-stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Present</span>
+
+                <div class="stat-icon green">✓</div>
+              </div>
+
+              <strong class="stat-number" id="presentCount">0</strong>
+
+              <span class="stat-description"> Employees present today </span>
+            </div>
+
+            <div class="attendance-stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Pending</span>
+
+                <div class="stat-icon orange">!</div>
+              </div>
+
+              <strong class="stat-number" id="pendingCount">0</strong>
+
+              <span class="stat-description"> Awaiting verification </span>
+            </div>
+
+            <div class="attendance-stat-card">
+              <div class="stat-card-top">
+                <span class="stat-label">Late</span>
+
+                <div class="stat-icon red">!</div>
+              </div>
+
+              <strong class="stat-number" id="lateCount">0</strong>
+
+              <span class="stat-description"> Late attendance today </span>
+            </div>
+          </section>
+
+          <!-- =================================================
+                 ATTENDANCE RECORDS
+            ================================================== -->
+          <section class="attendance-section">
+            <div class="section-header attendance-section-header">
+              <div>
+                <span class="section-eyebrow">RECORDS</span>
+                <h2>Attendance Records</h2>
+                <p>Review and manage employee attendance submissions.</p>
+              </div>
+            </div>
+
+            <!-- FILTER BAR -->
+            <div class="attendance-toolbar">
+              <div class="toolbar-left">
+                <div class="search-box">
+                  <span class="search-icon">⌕</span>
+
+                  <input
+                    type="text"
+                    id="attendanceSearch"
+                    placeholder="Search employee..."
+                    autocomplete="off"
+                  />
+                </div>
+
+                <div class="filter-control">
+                  <label for="dateFilter">Date</label>
+
+                  <input type="date" id="dateFilter" />
+                </div>
+
+                <div class="filter-control">
+                  <label for="statusFilter">Status</label>
+
+                  <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Late">Late</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                  </select>
+                </div>
+              </div>
+
+              <button class="clear-filter-button" id="clearFilters">
+                Clear Filters
+              </button>
+            </div>
+
+            <!-- TABLE -->
+            <div class="attendance-table-wrapper">
+              <table class="attendance-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Date</th>
+                    <th>Time In</th>
+                    <th>Time Out</th>
+                    <th>Attendance</th>
+                    <th>Verification</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="attendanceTableBody">
+                  <!-- Records generated by JS -->
+                </tbody>
+              </table>
+
+              <!-- EMPTY STATE -->
+              <div class="attendance-empty" id="attendanceEmpty">
+                <div class="empty-icon">✓</div>
+
+                <h3>No attendance records found</h3>
+
+                <p>
+                  There are no attendance records matching the selected filters.
+                </p>
+              </div>
+            </div>
+
+            <!-- TABLE FOOTER -->
+            <div class="attendance-table-footer">
+              <span id="recordCount"> Showing 0 records </span>
+            </div>
+          </section>
+
+          <!-- =================================================
+                 INFORMATION NOTICE
+            ================================================== -->
+          <section class="attendance-notice">
+            <div class="notice-icon">i</div>
+
+            <div>
+              <strong>Attendance Verification</strong>
+
+              <p>
+                Attendance submissions marked as pending require administrator
+                verification before they are finalized.
+              </p>
+            </div>
+          </section>
+
+          <!-- FOOTER -->
+          <footer class="page-footer">
+            <span>© 2026 Enviroterm Corporation</span>
+            <span>Attendify Administration Portal</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script src="admin-attendance.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

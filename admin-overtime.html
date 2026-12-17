@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Overtime Management | Enviroterm Corp</title>
+
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin-overtime.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><span>✓</span></div>
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Administrator Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="admin.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-attendance.html" class="nav-item" id="attendanceNav">
+            <span class="nav-icon">◷</span>
+            <span>Attendance</span>
+          </a>
+
+          <a href="admin-employees.html" class="nav-item" id="employeesNav">
+            <span class="nav-icon">◎</span>
+            <span>Employees</span>
+          </a>
+
+          <a href="admin-schedules.html" class="nav-item" id="schedulesNav">
+            <span class="nav-icon">▣</span>
+            <span>Schedules</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">REQUEST MANAGEMENT</p>
+
+          <a
+            href="admin-overtime.html"
+            class="nav-item active"
+            id="overtimeNav"
+          >
+            <span class="nav-icon">◴</span>
+            <span>Overtime Management</span>
+          </a>
+
+          <a
+            href="admin-schedule-proposals.html"
+            class="nav-item"
+            id="scheduleProposalsNav"
+          >
+            <span class="nav-icon">⇄</span>
+            <span>Schedule Proposals</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+
+          <a href="admin-dtr.html" class="nav-item" id="dtrNav">
+            <span class="nav-icon">▤</span>
+            <span>DTR Management</span>
+          </a>
+
+          <a href="#" class="nav-item" id="reportsNav">
+            <span class="nav-icon">▧</span>
+            <span>Reports</span>
+          </a>
+
+          <a href="#" class="nav-item" id="settingsNav">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact system support.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span>Administrator Portal</span>
+          </div>
+
+          <div class="header-actions">
+            <button
+              class="notification-button"
+              id="notificationButton"
+              aria-label="Notifications"
+            >
+              🔔
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="adminAvatar">SA</div>
+              <div class="profile-info">
+                <strong id="headerAdminName">System Administrator</strong>
+                <span id="headerAdminRole">Administrator</span>
+              </div>
+              <span class="profile-arrow">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="content-container admin-overtime-page">
+          <!-- PAGE HEADER -->
+          <section class="admin-overtime-header">
+            <div>
+              <p class="page-label">REQUEST MANAGEMENT</p>
+              <h2>Overtime Management</h2>
+              <p>
+                Review employee overtime applications and manage approved hours.
+              </p>
+            </div>
+
+            <div class="admin-overtime-date">
+              <span>▣</span>
+              <div>
+                <small>TODAY</small>
+                <strong id="currentDate">—</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUMMARY -->
+          <section class="admin-ot-summary-grid">
+            <article class="admin-ot-summary-card">
+              <div class="admin-ot-summary-icon blue">▤</div>
+              <div>
+                <span>Total Applications</span>
+                <strong id="adminTotalApplications">0</strong>
+              </div>
+            </article>
+
+            <article class="admin-ot-summary-card">
+              <div class="admin-ot-summary-icon amber">◷</div>
+              <div>
+                <span>Pending Review</span>
+                <strong id="adminPendingApplications">0</strong>
+              </div>
+            </article>
+
+            <article class="admin-ot-summary-card">
+              <div class="admin-ot-summary-icon green">✓</div>
+              <div>
+                <span>Approved</span>
+                <strong id="adminApprovedApplications">0</strong>
+              </div>
+            </article>
+
+            <article class="admin-ot-summary-card">
+              <div class="admin-ot-summary-icon red">×</div>
+              <div>
+                <span>Rejected</span>
+                <strong id="adminRejectedApplications">0</strong>
+              </div>
+            </article>
+          </section>
+
+          <!-- APPLICATION TABLE -->
+          <section class="admin-ot-panel">
+            <div class="admin-ot-panel-heading">
+              <div>
+                <h3>Overtime Applications</h3>
+                <p>All employee overtime submissions are listed below.</p>
+              </div>
+
+              <span class="admin-ot-record-count" id="adminOTRecordCount">
+                0 applications
+              </span>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="admin-ot-filter-row">
+              <div class="admin-ot-search">
+                <span>⌕</span>
+                <input
+                  type="search"
+                  id="adminOTSearch"
+                  placeholder="Search employee, ID, project or site..."
+                />
+              </div>
+
+              <select id="adminOTTypeFilter">
+                <option value="all">All Application Types</option>
+                <option value="Advance OT">Advance OT</option>
+                <option value="Post-OT Claim">Post-OT Claim</option>
+              </select>
+
+              <select id="adminOTStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Returned for Revision">
+                  Returned for Revision
+                </option>
+              </select>
+            </div>
+
+            <!-- TABLE -->
+            <div class="admin-ot-table-wrapper">
+              <table class="admin-ot-table">
+                <thead>
+                  <tr>
+                    <th>EMPLOYEE</th>
+                    <th>PROJECT / SITE</th>
+                    <th>DATE / PERIOD</th>
+                    <th>TYPE</th>
+                    <th>SCHEDULED DAYS</th>
+                    <th>REQUESTED</th>
+                    <th>ACTUAL</th>
+                    <th>APPROVED</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+
+                <tbody id="adminOTTableBody"></tbody>
+              </table>
+
+              <div class="admin-ot-empty" id="adminOTEmpty">
+                <div>◴</div>
+                <strong>No overtime applications found</strong>
+                <p>New employee applications will appear here.</p>
+              </div>
+            </div>
+
+            <div class="admin-ot-table-footer">
+              <span id="adminOTFooterCount">Showing 0 applications</span>
+            </div>
+          </section>
+
+          <!-- NOTICE -->
+          <section class="admin-ot-notice">
+            <div class="notice-icon">!</div>
+            <div>
+              <strong>Overtime Review Guidelines</strong>
+              <p>
+                Review the employee's justification and attendance details
+                before making a decision. Requested hours, actual hours, and
+                approved hours are recorded separately. An application does not
+                change the employee's attendance record.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="main-footer">
+          <span>Attendify Administrator Portal</span>
+          <span>Version 1.0</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- REVIEW MODAL -->
+    <div class="admin-ot-modal" id="overtimeReviewModal">
+      <div class="admin-ot-modal-backdrop" id="overtimeModalBackdrop"></div>
+
+      <section
+        class="admin-ot-modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="overtimeModalTitle"
+      >
+        <div class="admin-ot-modal-header">
+          <div>
+            <p>APPLICATION REVIEW</p>
+            <h3 id="overtimeModalTitle">Review Overtime Application</h3>
+          </div>
+
+          <button
+            type="button"
+            class="admin-ot-modal-close"
+            id="closeOvertimeModal"
+            aria-label="Close"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="admin-ot-modal-body">
+          <div class="admin-ot-employee-summary">
+            <div class="admin-ot-employee-avatar" id="reviewEmployeeAvatar">
+              EM
+            </div>
+            <div>
+              <strong id="reviewEmployeeName">Employee Name</strong>
+              <span id="reviewEmployeeId">Employee ID</span>
+            </div>
+          </div>
+
+          <!----Admin OT review---->
+          <div class="admin-ot-review-grid">
+            <div>
+              <span>APPLICATION TYPE</span>
+              <strong id="reviewApplicationType">—</strong>
+            </div>
+
+            <div>
+              <span>PROJECT / SITE</span>
+              <strong id="reviewProjectSite">Not specified</strong>
+            </div>
+
+            <div>
+              <span>OVERTIME PERIOD</span>
+              <strong id="reviewOvertimeDate">—</strong>
+            </div>
+
+            <div>
+              <span>SCHEDULED DAYS</span>
+              <strong id="reviewTimeRange">—</strong>
+            </div>
+
+            <div>
+              <span>REQUESTED HOURS</span>
+              <strong id="reviewRequestedHours">—</strong>
+            </div>
+
+            <div>
+              <span>ACTUAL HOURS</span>
+              <strong id="reviewActualHours">—</strong>
+            </div>
+
+            <div>
+              <span>SUBMITTED</span>
+              <strong id="reviewSubmittedAt">—</strong>
+            </div>
+          </div>
+
+          <div class="admin-ot-reason">
+            <span>EMPLOYEE JUSTIFICATION</span>
+            <p id="reviewReason">—</p>
+          </div>
+
+          <!-- DAILY OT REVIEW -->
+          <div class="admin-ot-daily-review">
+            <div class="admin-ot-review-section-heading">
+              <div>
+                <span>DAILY OT SCHEDULE & APPROVAL</span>
+                <p>Review and authorize overtime hours for each date.</p>
+              </div>
+            </div>
+
+            <div id="reviewDailySchedule" class="admin-ot-daily-schedule">
+              <p>No daily schedules available.</p>
+            </div>
+
+            <div class="admin-ot-approved-total">
+              <span>Total Approved Hours</span>
+              <strong id="reviewApprovedTotal">0.00 hrs</strong>
+            </div>
+          </div>
+
+          <!-- SUPPORTING ATTACHMENTS -->
+          <div class="admin-ot-attachments">
+            <div class="admin-ot-review-section-heading">
+              <div>
+                <span>SUPPORTING DOCUMENTS</span>
+                <p>Files submitted by the employee for reference.</p>
+              </div>
+            </div>
+
+            <div id="reviewAttachments">
+              <p>No attachments submitted.</p>
+            </div>
+          </div>
+
+          <form id="overtimeDecisionForm">
+            <div class="admin-ot-form-group">
+              <label for="approvedOvertimeHours">
+                Approved Overtime Hours
+              </label>
+
+              <small id="approvedHoursHint">
+                Enter the number of hours authorized by the administrator.
+              </small>
+            </div>
+
+            <div class="admin-ot-form-group">
+              <label for="overtimeAdminRemarks"> Administrator Remarks </label>
+
+              <textarea
+                id="overtimeAdminRemarks"
+                rows="3"
+                maxlength="500"
+                placeholder="Add remarks or explain the decision..."
+              ></textarea>
+            </div>
+
+            <div
+              class="admin-ot-modal-message"
+              id="overtimeDecisionMessage"
+            ></div>
+
+            <div class="admin-ot-decision-actions">
+              <button
+                type="button"
+                class="decision-button reject"
+                id="rejectOvertimeButton"
+              >
+                Reject
+              </button>
+
+              <button
+                type="button"
+                class="decision-button return"
+                id="returnOvertimeButton"
+              >
+                Return for Revision
+              </button>
+
+              <button
+                type="button"
+                class="decision-button approve"
+                id="approveOvertimeButton"
+              >
+                Approve Application
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script src="admin-overtime.js"></script>
+  </body>
+</html>

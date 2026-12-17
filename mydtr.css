@@ -1,0 +1,565 @@
+/* Attendify employee DTR page. Shared shell comes from dashboard.css. */
+.dtr-page {
+  padding-bottom: 30px;
+}
+.dtr-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.dtr-page-header h2 {
+  margin: 5px 0 7px;
+  color: #172b4d;
+  font-size: 27px;
+}
+.dtr-page-header .page-description {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+.dtr-header-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #eef6fc;
+  border: 1px solid #d9eaf7;
+  border-radius: 10px;
+  min-width: 250px;
+}
+.dtr-header-note > span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #dceefa;
+  color: #1769aa;
+  font-size: 20px;
+}
+.dtr-header-note strong {
+  display: block;
+  color: #23415f;
+  font-size: 12px;
+}
+.dtr-header-note p {
+  margin: 4px 0 0;
+  color: #718096;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.dtr-period-panel,
+.dtr-records-panel,
+.dtr-monthly-totals {
+  background: #fff;
+  border: 1px solid #e6ebf1;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(25, 45, 70, 0.035);
+}
+.dtr-period-panel {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.dtr-period-heading,
+.dtr-panel-heading,
+.dtr-monthly-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.dtr-period-heading h3,
+.dtr-panel-heading h3,
+.dtr-monthly-heading h3 {
+  margin: 0;
+  color: #23364d;
+  font-size: 16px;
+}
+.dtr-period-heading p,
+.dtr-panel-heading p,
+.dtr-monthly-heading p {
+  margin: 5px 0 0;
+  color: #8190a3;
+  font-size: 12px;
+}
+.dtr-period-tag,
+.dtr-record-count {
+  background: #eef5fb;
+  color: #1769aa;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dtr-period-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.dtr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #526276;
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 170px;
+}
+.dtr-field input,
+.dtr-field select {
+  width: 100%;
+  height: 40px;
+  padding: 0 11px;
+  color: #334155;
+  background: #fff;
+  border: 1px solid #dce3eb;
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+  font-weight: 400;
+}
+.dtr-field input:focus,
+.dtr-field select:focus {
+  border-color: #5a9bd0;
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.1);
+}
+.dtr-custom-range {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.dtr-period-action {
+  margin-left: auto;
+}
+.dtr-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.15s ease;
+}
+.dtr-button:hover {
+  transform: translateY(-1px);
+}
+.dtr-button.secondary {
+  color: #1769aa;
+  background: #edf5fb;
+  border: 1px solid #d8e9f6;
+}
+.dtr-validation {
+  min-height: 0;
+  margin: 8px 0 0;
+  color: #c0392b;
+  font-size: 12px;
+}
+.dtr-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.dtr-stat-card {
+  padding: 17px 18px;
+  background: #fff;
+  border: 1px solid #e6ebf1;
+  border-radius: 11px;
+  box-shadow: 0 2px 8px rgba(25, 45, 70, 0.035);
+  min-width: 0;
+}
+.dtr-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+.dtr-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.dtr-stat-icon.green {
+  background: #e7f6ed;
+  color: #24965a;
+}
+.dtr-stat-icon.red {
+  background: #fff0ef;
+  color: #d44e4e;
+}
+.dtr-stat-icon.blue {
+  background: #eaf3fc;
+  color: #287bb8;
+}
+.dtr-stat-icon.purple {
+  background: #f2edfc;
+  color: #8061c5;
+}
+.dtr-stat-label {
+  color: #8492a5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+}
+.dtr-stat-card > strong {
+  display: block;
+  color: #24364b;
+  font-size: 25px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.dtr-stat-card > small {
+  display: block;
+  margin-top: 6px;
+  color: #9aa5b3;
+  font-size: 11px;
+}
+.dtr-records-panel {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.dtr-table-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 18px 0 14px;
+}
+.dtr-status-filter {
+  min-width: 190px;
+}
+.dtr-export-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.dtr-button.export-pdf {
+  color: #bd4242;
+  background: #fff1f0;
+  border: 1px solid #f7d9d7;
+}
+.dtr-button.export-excel {
+  color: #23824e;
+  background: #eaf7ef;
+  border: 1px solid #d4eddd;
+}
+.dtr-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+}
+.dtr-table {
+  width: 100%;
+  min-width: 980px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.dtr-table thead {
+  background: #f7f9fc;
+}
+.dtr-table th {
+  padding: 13px 12px;
+  color: #7d8b9d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.45px;
+  white-space: nowrap;
+}
+.dtr-table td {
+  padding: 14px 12px;
+  border-top: 1px solid #edf0f4;
+  color: #526276;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dtr-table td:first-child {
+  color: #2d4057;
+  font-weight: 700;
+}
+.dtr-table tbody tr:hover {
+  background: #fbfdff;
+}
+.dtr-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.dtr-status.present {
+  color: #23824e;
+  background: #e9f7ef;
+}
+.dtr-status.late {
+  color: #a96a12;
+  background: #fff5e5;
+}
+.dtr-status.absent {
+  color: #bd4242;
+  background: #fff0ef;
+}
+.dtr-status.incomplete {
+  color: #65758a;
+  background: #edf1f5;
+}
+.dtr-status.rest-day {
+  color: #64748b;
+  background: #f1f4f7;
+}
+.dtr-empty {
+  display: none;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  color: #8794a5;
+  padding: 25px;
+}
+.dtr-empty.visible {
+  display: flex;
+}
+.dtr-empty > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #f0f5f9;
+  color: #6f8ba5;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.dtr-empty strong {
+  color: #46576c;
+  font-size: 13px;
+}
+.dtr-empty p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+.dtr-table-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  color: #9aa5b3;
+  font-size: 10px;
+  flex-wrap: wrap;
+}
+.dtr-monthly-totals {
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.dtr-total-icon {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 9px;
+  background: #edf5fb;
+  color: #1769aa;
+  font-size: 23px;
+  font-weight: 700;
+}
+.dtr-total-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.dtr-total-grid > div {
+  padding: 13px;
+  border: 1px solid #edf0f4;
+  border-radius: 8px;
+  background: #fbfcfe;
+  min-width: 0;
+}
+.dtr-total-grid span {
+  display: block;
+  color: #8190a3;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.dtr-total-grid strong {
+  display: block;
+  margin-top: 7px;
+  color: #2e4056;
+  font-size: 18px;
+}
+.dtr-total-note {
+  margin: 14px 0 0;
+  color: #8a97a7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.dtr-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  background: #fffaf0;
+  border: 1px solid #f3e8ce;
+  border-radius: 9px;
+}
+.dtr-notice .notice-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #f9e9c5;
+  color: #a8781c;
+  font-weight: 800;
+}
+.dtr-notice strong {
+  color: #755b2c;
+  font-size: 12px;
+}
+.dtr-notice p {
+  margin: 4px 0 0;
+  color: #8b7957;
+  font-size: 11px;
+  line-height: 1.5;
+}
+@media (max-width: 1050px) {
+  .dtr-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dtr-total-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  .dtr-page-header {
+    flex-direction: column;
+  }
+  .dtr-header-note {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .dtr-period-heading,
+  .dtr-panel-heading,
+  .dtr-monthly-heading {
+    align-items: flex-start;
+  }
+  .dtr-period-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dtr-field,
+  .dtr-period-action {
+    width: 100%;
+  }
+  .dtr-period-action {
+    margin: 0;
+  }
+  .dtr-period-action .dtr-button {
+    width: 100%;
+  }
+  .dtr-custom-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dtr-summary-grid {
+    gap: 10px;
+  }
+  .dtr-stat-card {
+    padding: 14px;
+  }
+  .dtr-stat-card > strong {
+    font-size: 21px;
+  }
+  .dtr-table-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .dtr-export-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dtr-button {
+    padding: 0 10px;
+  }
+  .dtr-total-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dtr-total-grid strong {
+    font-size: 16px;
+  }
+  .dtr-table-footer {
+    flex-direction: column;
+  }
+}
+@media (max-width: 390px) {
+  .dtr-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dtr-stat-label {
+    font-size: 9px;
+  }
+  .dtr-stat-card > strong {
+    font-size: 19px;
+  }
+}
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  .dtr-page,
+  .dtr-page * {
+    visibility: visible !important;
+  }
+  .dtr-page {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 0;
+  }
+  .dtr-page-header,
+  .dtr-period-panel,
+  .dtr-summary-grid,
+  .dtr-records-panel,
+  .dtr-monthly-totals {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+  .dtr-table-wrap {
+    overflow: visible;
+  }
+  .dtr-table {
+    min-width: 0;
+  }
+  .dtr-table th,
+  .dtr-table td {
+    padding: 7px 5px;
+    font-size: 9px;
+  }
+  .dtr-notice,
+  .dtr-export-actions,
+  .dtr-table-toolbar .dtr-field,
+  .dtr-period-action,
+  .sidebar,
+  .top-header,
+  .main-footer {
+    display: none !important;
+  }
+}

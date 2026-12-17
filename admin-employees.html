@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employees | Attendify Admin</title>
+
+    <!-- EXISTING ADMIN STYLES -->
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin-attendance.css" />
+
+    <!-- EMPLOYEES PAGE STYLES -->
+    <link rel="stylesheet" href="admin-employees.css" />
+  </head>
+
+  <body>
+    <div class="app">
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+      <!-- Brand -->
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span>✓</span>
+        </div>
+
+        <div class="brand-text">
+          <h1>Enviroterm Corp</h1>
+
+          <p>Administrator Portal</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="admin.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="admin-attendance.html" class="nav-item" id="attendanceNav">
+          <span class="nav-icon">◷</span>
+          <span>Attendance</span>
+        </a>
+
+        <a href="admin-employees.html" class="nav-item active" id="employeesNav">
+          <span class="nav-icon">◎</span>
+          <span>Employees</span>
+        </a>
+
+        <a href="admin-schedules.html" class="nav-item" id="schedulesNav">
+          <span class="nav-icon">▣</span>
+          <span>Schedules</span>
+        </a>
+
+        <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+
+        <a href="#" class="nav-item" id="reportsNav">
+          <span class="nav-icon">▤</span>
+          <span>Reports</span>
+        </a>
+
+        <a href="#" class="nav-item" id="settingsNav">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Bottom -->
+      <div class="sidebar-bottom">
+        <div class="support-box">
+          <div class="support-icon">?</div>
+
+          <div>
+            <strong> Need help? </strong>
+
+            <p>Contact system support.</p>
+          </div>
+        </div>
+
+        <button class="logout-button" id="logoutButton">
+          <span>↪</span>
+
+          <span> Sign Out </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+      <!-- =================================================
+           TOP HEADER
+      ================================================== -->
+
+      <header class="top-header">
+        <button
+          class="mobile-menu-button"
+          id="mobileMenuButton"
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+
+        <div class="header-title">
+          <span> Administrator Portal </span>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="notification-button"
+            id="notificationButton"
+            aria-label="Notifications"
+          >
+          
+
+          <div class="header-divider"></div>
+
+          <button class="profile-button" id="profileButton">
+            <div class="avatar" id="adminAvatar">SA</div>
+
+            <div class="profile-info">
+              <strong id="headerAdminName"> System Administrator </strong>
+              <span id="headerAdminRole"> Administrator </span>
+            </div>
+
+            <span class="profile-arrow"> ▾ </span>
+          </button>
+        </div>
+      </header>
+
+        <!-- =====================================================
+             EMPLOYEES PAGE CONTENT
+        ====================================================== -->
+
+        <div class="content-container employees-page">
+          <!-- PAGE INTRO -->
+          <section class="employees-page-intro">
+            <div class="employees-title-area">
+              <span class="page-eyebrow"> ADMINISTRATION </span>
+
+              <h1>Employees</h1>
+
+              <p>
+                Manage employee profiles, accounts, departments, and employment
+                status.
+              </p>
+            </div>
+
+            <button class="add-employee-button" id="addEmployeeButton">
+              <span>+</span>
+              <span>Add Employee</span>
+            </button>
+          </section>
+
+          <!-- =================================================
+                 EMPLOYEE SUMMARY
+            ================================================== -->
+
+          <section class="employee-summary-grid">
+            <!-- TOTAL -->
+            <div class="employee-stat-card">
+              <div class="employee-stat-top">
+                <span class="employee-stat-label"> Total Employees </span>
+
+                <div class="employee-stat-icon blue">👥</div>
+              </div>
+
+              <strong class="employee-stat-number" id="totalEmployees">
+                0
+              </strong>
+
+              <span class="employee-stat-description">
+                Registered employees
+              </span>
+            </div>
+
+            <!-- ACTIVE -->
+            <div class="employee-stat-card">
+              <div class="employee-stat-top">
+                <span class="employee-stat-label"> Active </span>
+
+                <div class="employee-stat-icon green">✓</div>
+              </div>
+
+              <strong class="employee-stat-number" id="activeEmployees">
+                0
+              </strong>
+
+              <span class="employee-stat-description"> Currently active </span>
+            </div>
+
+            <!-- INACTIVE -->
+            <div class="employee-stat-card">
+              <div class="employee-stat-top">
+                <span class="employee-stat-label"> Inactive </span>
+
+                <div class="employee-stat-icon orange">!</div>
+              </div>
+
+              <strong class="employee-stat-number" id="inactiveEmployees">
+                0
+              </strong>
+
+              <span class="employee-stat-description"> Inactive accounts </span>
+            </div>
+
+            <!-- DEPARTMENTS -->
+            <div class="employee-stat-card">
+              <div class="employee-stat-top">
+                <span class="employee-stat-label"> Departments </span>
+
+                <div class="employee-stat-icon purple">#</div>
+              </div>
+
+              <strong class="employee-stat-number" id="departmentCount">
+                0
+              </strong>
+
+              <span class="employee-stat-description">
+                Active departments
+              </span>
+            </div>
+          </section>
+
+          <!-- =================================================
+                 EMPLOYEE DIRECTORY
+            ================================================== -->
+
+          <section class="employees-card">
+            <!-- SECTION HEADER -->
+            <div class="employees-card-header">
+              <div>
+                <span class="section-eyebrow"> DIRECTORY </span>
+
+                <h2>Employee Directory</h2>
+
+                <p>View and manage registered employee accounts.</p>
+              </div>
+            </div>
+
+            <!-- =================================================
+                     TOOLBAR
+                ================================================== -->
+
+            <div class="employees-toolbar">
+              <div class="employee-search">
+                <span class="employee-search-icon"> ⌕ </span>
+
+                <input
+                  type="text"
+                  id="employeeSearch"
+                  placeholder="Search employee..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="employee-filter">
+                <select id="departmentFilter">
+                  <option value="all">All Departments</option>
+                </select>
+              </div>
+
+              <div class="employee-filter">
+                <select id="statusFilter">
+                  <option value="all">All Status</option>
+
+                  <option value="active">Active</option>
+
+                  <option value="inactive">Inactive</option>
+                </select>
+              </div>
+
+              <button class="clear-employees-button" id="clearEmployeeFilters">
+                Clear Filters
+              </button>
+            </div>
+
+            <!-- =================================================
+                     EMPLOYEE TABLE
+                ================================================== -->
+
+            <div class="employees-table-wrapper">
+              <table class="employees-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+
+                    <th>Employee ID</th>
+
+                    <th>Department</th>
+
+                    <th>Position</th>
+
+                    <th>Account</th>
+
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="employeesTableBody">
+                  <!-- Generated by JavaScript -->
+                </tbody>
+              </table>
+
+              <!-- EMPTY STATE -->
+              <div class="employees-empty" id="employeesEmpty">
+                <div class="employees-empty-icon">👥</div>
+
+                <h3>No employees found</h3>
+
+                <p>No employee records match your current search or filters.</p>
+              </div>
+            </div>
+
+            <!-- TABLE FOOTER -->
+            <div class="employees-table-footer">
+              <span id="employeeRecordCount"> Showing 0 employees </span>
+            </div>
+          </section>
+
+          <!-- =================================================
+                 INFORMATION NOTICE
+            ================================================== -->
+
+          <section class="employees-notice">
+            <div class="employees-notice-icon">i</div>
+
+            <div>
+              <strong> Employee Account Management </strong>
+
+              <p>
+                Employee information is used throughout Attendify for attendance
+                verification, schedules, and reporting.
+              </p>
+            </div>
+          </section>
+
+          <!-- =================================================
+               ADD EMPLOYEE MODAL
+          ================================================== -->
+
+          <div class="employee-modal" id="addEmployeeModal" aria-hidden="true">
+            <div class="employee-modal-backdrop" id="addEmployeeModalBackdrop"></div>
+
+            <section class="employee-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="addEmployeeModalTitle">
+              <div class="employee-modal-header">
+                <div>
+                  <span class="modal-eyebrow">EMPLOYEE MANAGEMENT</span>
+                  <h2 id="addEmployeeModalTitle">Add Employee</h2>
+                  <p>Create a new employee account for Attendify.</p>
+                </div>
+
+                <button type="button" class="employee-modal-close" id="closeAddEmployeeModal" aria-label="Close">&times;</button>
+              </div>
+
+              <form id="addEmployeeForm" novalidate>
+                <div class="employee-modal-body">
+                  <div class="modal-section-title">Employee Information</div>
+
+                  <div class="modal-form-grid">
+                    <div class="modal-field">
+                      <label for="newEmployeeId">Employee ID <span>*</span></label>
+                      <input type="text" id="newEmployeeId" name="employeeId" placeholder="e.g. EMP004" autocomplete="off" required />
+                      <small>Use the employee ID assigned by the company.</small>
+                    </div>
+
+                    <div class="modal-field">
+                      <label for="newEmployeeEmail">Email <span>*</span></label>
+                      <input type="email" id="newEmployeeEmail" name="email" placeholder="employee@envirotermcorp.com" autocomplete="email" required />
+                    </div>
+
+                    <div class="modal-field">
+                      <label for="newEmployeeFirstName">First Name <span>*</span></label>
+                      <input type="text" id="newEmployeeFirstName" name="firstName" placeholder="First name" autocomplete="given-name" required />
+                    </div>
+
+                    <div class="modal-field">
+                      <label for="newEmployeeLastName">Last Name <span>*</span></label>
+                      <input type="text" id="newEmployeeLastName" name="lastName" placeholder="Last name" autocomplete="family-name" required />
+                    </div>
+
+                    <div class="modal-field">
+                      <label for="newEmployeeDepartment">Department <span>*</span></label>
+                      <input type="text" id="newEmployeeDepartment" name="department" placeholder="e.g. Engineering" required />
+                    </div>
+
+                    <div class="modal-field">
+                      <label for="newEmployeePosition">Position <span>*</span></label>
+                      <input type="text" id="newEmployeePosition" name="position" placeholder="e.g. Engineer" required />
+                    </div>
+                  </div>
+
+                  <div class="modal-section-title account-section-title">Account Information</div>
+
+                  <div class="modal-form-grid">
+                    <div class="modal-field">
+                      <label for="newEmployeePassword">Password <span>*</span></label>
+                      <input type="password" id="newEmployeePassword" name="password" placeholder="Create a password" autocomplete="new-password" minlength="6" required />
+                      <small>Minimum 6 characters.</small>
+                    </div>
+
+                    <div class="modal-field">
+                      <label for="newEmployeeConfirmPassword">Confirm Password <span>*</span></label>
+                      <input type="password" id="newEmployeeConfirmPassword" name="confirmPassword" placeholder="Re-enter password" autocomplete="new-password" minlength="6" required />
+                    </div>
+                  </div>
+
+                  <div class="modal-status-row">
+                    <div>
+                      <strong>Account Status</strong>
+                      <span>New employee accounts are active by default.</span>
+                    </div>
+                    <span class="modal-status-badge">Active</span>
+                  </div>
+
+                  <div class="employee-modal-message" id="addEmployeeMessage" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="employee-modal-footer">
+                  <button type="button" class="modal-cancel-button" id="cancelAddEmployee">Cancel</button>
+                  <button type="submit" class="modal-save-button" id="saveEmployeeButton">
+                    <span>+</span>
+                    <span>Add Employee</span>
+                  </button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- FOOTER -->
+          <footer class="page-footer">
+            <span> © 2026 Enviroterm Corporation </span>
+
+            <span> Attendify Administration Portal </span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <script src="admin-employees.js"></script>
+    <script src="employees.js"></script>
+  </body>
+</html>

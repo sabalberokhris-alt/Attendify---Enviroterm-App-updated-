@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>My Attendance | Enviroterm Corp</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="myattendance.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+
+    <div class="app">
+      <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+
+            <p>Employee Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+
+            <span>Dashboard</span>
+          </a>
+
+          <a href="myattendance.html" class="nav-item active">
+            <span class="nav-icon">◷</span>
+
+            <span>My Attendance</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+
+            <span>My Schedule</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">◎</span>
+
+            <span>My Profile</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">⚙</span>
+
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong>Need help?</strong>
+
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+      <main class="main-content">
+        <!-- =============================================
+                 TOP HEADER
+            ============================================== -->
+
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span> Employee Portal </span>
+          </div>
+
+          <div class="header-actions">
+            <button class="notification-button" aria-label="Notifications">
+              🔔
+
+              <span class="notification-dot"></span>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar">CD</div>
+
+              <div class="profile-info">
+                <strong id="headerEmployeeName"> Chris Dela Cruz </strong>
+
+                <span> Employee </span>
+              </div>
+
+              <span class="profile-arrow"> ▾ </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- =============================================
+                 PAGE CONTENT
+            ============================================== -->
+
+        <div class="content-container attendance-page">
+          <!-- PAGE HEADER -->
+          <section class="attendance-page-header">
+            <div>
+              <p class="page-label">ATTENDANCE RECORDS</p>
+              <h2>My Attendance</h2>
+              <p class="page-description">
+                View and track your attendance history and work hours.
+              </p>
+            </div>
+            <div class="attendance-date">
+              <span class="date-icon"> ▣ </span>
+              <div>
+                <span>TODAY</span>
+                <strong id="currentDate"> September 3, 2026 </strong>
+              </div>
+            </div>
+          </section>
+          <!-- ================================================= ATTENDANCE STATISTICS ================================================== -->
+          <section class="attendance-stats">
+            <article class="attendance-stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon present-icon">✓</div>
+                <span class="stat-label"> PRESENT </span>
+              </div>
+              <strong class="stat-value" id="presentCount"> 18 </strong>
+              <span class="stat-subtext"> Days present </span>
+            </article>
+            <article class="attendance-stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon late-icon">◷</div>
+                <span class="stat-label"> LATE </span>
+              </div>
+              <strong class="stat-value" id="lateCount"> 2 </strong>
+              <span class="stat-subtext"> Late arrivals </span>
+            </article>
+            <article class="attendance-stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon absent-icon">!</div>
+                <span class="stat-label"> ABSENT </span>
+              </div>
+              <strong class="stat-value" id="absentCount"> 1 </strong>
+              <span class="stat-subtext"> Days absent </span>
+            </article>
+            <article class="attendance-stat-card">
+              <div class="stat-card-top">
+                <div class="stat-icon hours-icon">◷</div>
+                <span class="stat-label"> WORK HOURS </span>
+              </div>
+              <strong class="stat-value" id="workHoursCount"> 156h 42m </strong>
+              <span class="stat-subtext"> Total recorded hours </span>
+            </article>
+          </section>
+          <!-- ================================================= ATTENDANCE HISTORY ================================================== -->
+          <section class="attendance-history">
+            <div class="history-header">
+              <div>
+                <h3>Attendance History</h3>
+                <p>Your recorded attendance for the selected period.</p>
+              </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="attendance-filters">
+              <div class="filter-group">
+                <label for="monthFilter"> Month </label>
+                <select id="monthFilter">
+                  <option value="all">All months</option>
+                  <option value="2026-09">September 2026</option>
+                  <option value="2026-08">August 2026</option>
+                  <option value="2026-07">July 2026</option>
+                </select>
+              </div>
+
+              <div class="filter-group">
+                <label for="statusFilter"> Status </label>
+                <select id="statusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="approved">Approved</option>
+                  <option value="late">Late</option>
+                  <option value="pending">Pending</option>
+                  <option value="rejected">Rejected</option>
+                  <option value="absent">Absent</option>
+                </select>
+              </div>
+
+              <div class="filter-summary">
+                <span id="recordCount"> 4 records </span>
+              </div>
+            </div>
+
+            <!-- TABLE -->
+            <div class="attendance-table-wrapper">
+              <table class="attendance-history-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>TIME IN</th>
+                    <th>TIME OUT</th>
+                    <th>WORK HOURS</th>
+                    <th>VERIFICATION</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <!-- Attendance table body -->
+                <tbody id="attendanceTableBody"></tbody>
+              </table>
+
+              <!-- EMPTY STATE -->
+              <div class="attendance-empty-state" id="attendanceEmptyState">
+                <div class="empty-icon">◷</div>
+                <h4>No attendance records found</h4>
+                <p>
+                  There are no attendance records matching your selected
+                  filters.
+                </p>
+              </div>
+            </div>
+            <!-- PAGINATION -->
+            <div class="attendance-pagination">
+              <span class="pagination-info" id="paginationInfo">
+                Showing 1–4 of 4 records
+              </span>
+              <div class="pagination-buttons">
+                <button
+                  type="button"
+                  class="pagination-button"
+                  id="previousPage"
+                  disabled
+                >
+                  ← Previous
+                </button>
+                <button type="button" class="pagination-page active">1</button>
+                <button
+                  type="button"
+                  class="pagination-button"
+                  id="nextPage"
+                  disabled
+                >
+                  Next →
+                </button>
+              </div>
+            </div>
+          </section>
+          <!-- ================================================= ATTENDANCE NOTICE ================================================== -->
+          <section class="attendance-notice">
+            <div class="notice-icon">!</div>
+            <div>
+              <strong> Need to correct an attendance record? </strong>
+              <p>
+                If you believe an attendance record is incorrect, please contact
+                your administrator for assistance.
+              </p>
+            </div>
+          </section>
+        </div>
+        <!-- FOOTER -->
+        <footer class="main-footer">
+          <span> Attendify Employee Attendance System </span>
+          <span> Version 1.0 </span>
+        </footer>
+      </main>
+    </div>
+    <!-- MOBILE SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="myattendance.js"></script>
+  </body>
+</html>

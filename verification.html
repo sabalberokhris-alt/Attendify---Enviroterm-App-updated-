@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Attendance Verification | Enviroterm Corp</title>
+
+    <!-- Shared dashboard styles -->
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <!-- Verification page styles -->
+    <link rel="stylesheet" href="verification.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+
+    <div class="app">
+      <!-- =================================================
+           SIDEBAR
+      ================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Employee Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="myattendance.html" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span>My Attendance</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>My Schedule</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>My Profile</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong> Need help? </strong>
+
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span> Sign Out </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =================================================
+           MAIN CONTENT
+      ================================================== -->
+
+      <main class="main-content">
+        <!-- =============================================
+             TOP HEADER
+        ============================================== -->
+
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span> Employee Portal </span>
+          </div>
+
+          <div class="header-actions">
+            <button class="notification-button" aria-label="Notifications">
+              🔔
+
+              <span class="notification-dot"></span>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="headerAvatar">CD</div>
+
+              <div class="profile-info">
+                <strong id="headerEmployeeName"> Chris Dela Cruz </strong>
+
+                <span> Employee </span>
+              </div>
+
+              <span class="profile-arrow"> ▾ </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- =============================================
+             PAGE CONTENT
+        ============================================== -->
+
+        <div class="content-container verification-page">
+          <!-- =========================================
+               PAGE HEADER
+          ========================================== -->
+
+          <section class="verification-page-header">
+            <div>
+              <p class="page-label">ATTENDANCE VERIFICATION</p>
+
+              <h2>Verify Your Attendance</h2>
+
+              <p class="page-description">
+                Complete the verification steps below to record your time in.
+              </p>
+            </div>
+
+            <div class="verification-date">
+              <span class="date-icon"> ▣ </span>
+
+              <div>
+                <span> TODAY </span>
+
+                <strong id="verificationDate"> September 4, 2026 </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================
+               VERIFICATION PROGRESS
+          ========================================== -->
+
+          <section class="verification-progress">
+            <div class="progress-step active">
+              <div class="progress-number">1</div>
+
+              <span> Attendance </span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" id="photoProgress">
+              <div class="progress-number">2</div>
+
+              <span> Selfie </span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" id="locationProgress">
+              <div class="progress-number">3</div>
+
+              <span> Location </span>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step" id="submitProgress">
+              <div class="progress-number">4</div>
+
+              <span> Submit </span>
+            </div>
+          </section>
+
+          <!-- =========================================
+               ATTENDANCE TIME
+          ========================================== -->
+
+          <section class="verification-card time-card">
+            <div class="card-heading">
+              <div class="card-heading-icon">◷</div>
+
+              <div>
+                <h3>Attendance Time</h3>
+
+                <p>Your current attendance time will be recorded.</p>
+              </div>
+            </div>
+
+            <div class="time-display">
+              <span> CURRENT TIME </span>
+
+              <strong id="currentTime"> --:--:-- </strong>
+
+              <small id="currentDateTime"> Loading... </small>
+            </div>
+
+            <div class="attendance-time-status">
+              <span class="status-dot"></span>
+
+              <span> Ready to record Time In </span>
+            </div>
+          </section>
+
+          <!-- =========================================
+               SELFIE VERIFICATION
+          ========================================== -->
+
+          <section class="verification-card">
+            <div class="card-heading">
+              <div class="card-heading-icon">◎</div>
+
+              <div>
+                <h3>Selfie Verification</h3>
+
+                <p>
+                  Take a clear photo of yourself for attendance verification.
+                </p>
+              </div>
+            </div>
+
+            <div class="selfie-area">
+              <!-- Camera -->
+              <div class="camera-container">
+                <video id="cameraPreview" autoplay playsinline></video>
+
+                <canvas id="selfieCanvas"></canvas>
+
+                <div class="camera-placeholder" id="cameraPlaceholder">
+                  <div class="camera-placeholder-icon">◎</div>
+
+                  <strong> Camera not started </strong>
+
+                  <span> Allow camera access to continue. </span>
+                </div>
+
+                <div class="camera-overlay" id="cameraOverlay"></div>
+              </div>
+
+              <!-- Camera controls -->
+              <div class="camera-controls">
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="startCameraButton"
+                >
+                  <span> ◎ </span>
+
+                  <span> Start Camera </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="primary-button"
+                  id="captureButton"
+                  disabled
+                >
+                  <span> ◉ </span>
+
+                  <span> Take Selfie </span>
+                </button>
+
+                <button
+                  type="button"
+                  class="secondary-button"
+                  id="retakeButton"
+                  style="display: none"
+                >
+                  <span> ↻ </span>
+
+                  <span> Retake </span>
+                </button>
+              </div>
+
+              <p class="verification-helper" id="cameraMessage">
+                Your selfie will be submitted with your attendance record.
+              </p>
+            </div>
+          </section>
+
+          <!-- =========================================
+               LOCATION VERIFICATION
+          ========================================== -->
+
+          <section class="verification-card">
+            <div class="card-heading">
+              <div class="card-heading-icon">⌖</div>
+
+              <div>
+                <h3>Location Verification</h3>
+
+                <p>
+                  Confirm your current location for attendance verification.
+                </p>
+              </div>
+            </div>
+
+            <div class="location-content">
+              <div class="location-icon" id="locationIcon">⌖</div>
+
+              <div class="location-information">
+                <span class="location-label"> GPS LOCATION </span>
+
+                <strong id="locationStatus"> Location not checked </strong>
+
+                <p id="locationDetails">
+                  Click the button below to verify your current location.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                class="secondary-button location-button"
+                id="locationButton"
+              >
+                <span> ⌖ </span>
+
+                <span> Check Location </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- =========================================
+               VERIFICATION SUMMARY
+          ========================================== -->
+
+          <section class="verification-summary">
+            <div class="summary-heading">
+              <div>
+                <span> VERIFICATION SUMMARY </span>
+
+                <h3>Ready to submit</h3>
+              </div>
+
+              <div class="summary-status pending" id="summaryStatus">
+                Pending
+              </div>
+            </div>
+
+            <div class="summary-items">
+              <div class="summary-item">
+                <span class="summary-item-icon"> ✓ </span>
+
+                <div>
+                  <span> ATTENDANCE TIME </span>
+
+                  <strong id="summaryTime"> Not recorded </strong>
+                </div>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-item-icon"> ◎ </span>
+
+                <div>
+                  <span> SELFIE </span>
+
+                  <strong id="summaryPhoto"> Not completed </strong>
+                </div>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-item-icon"> ⌖ </span>
+
+                <div>
+                  <span> LOCATION </span>
+
+                  <strong id="summaryLocation"> Not checked </strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="submit-area">
+              <button
+                type="button"
+                class="submit-button"
+                id="submitAttendanceButton"
+                disabled
+              >
+                <span> ✓ </span>
+
+                <span> Submit Attendance </span>
+
+                <span> → </span>
+              </button>
+
+              <p>
+                Your attendance will be submitted for administrator approval.
+              </p>
+            </div>
+          </section>
+
+          <!-- =========================================
+               INFORMATION NOTICE
+          ========================================== -->
+
+          <section class="verification-notice">
+            <div class="notice-icon">!</div>
+
+            <div>
+              <strong> Before you submit </strong>
+
+              <p>
+                Make sure your selfie clearly shows your face and that location
+                access is enabled. Your attendance submission will remain
+                pending until reviewed by an administrator.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- =============================================
+             FOOTER
+        ============================================== -->
+
+        <footer class="main-footer">
+          <span> Enviroterm Corp. Employee Attendance System </span>
+
+          <span> Version 1.0 </span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================================
+         MOBILE OVERLAY
+    ====================================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="verification.js"></script>
+  </body>
+</html>

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | Enviroterm Corp</title>
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+    <div class="app">
+      <!-- =================================================
+           SIDEBAR
+      ================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Administrator Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+        <p class="nav-label">MAIN MENU</p>
+      
+        <a href="admin.html" class="nav-item active">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+      
+        <a href="admin-attendance.html" class="nav-item" id="attendanceNav">
+          <span class="nav-icon">◷</span>
+          <span>Attendance</span>
+        </a>
+      
+        <a href="admin-employees.html" class="nav-item" id="employeesNav">
+          <span class="nav-icon">◎</span>
+          <span>Employees</span>
+        </a>
+      
+        <a href="admin-schedules.html" class="nav-item" id="schedulesNav">
+          <span class="nav-icon">▣</span>
+          <span>Schedules</span>
+        </a>
+      
+        <p class="nav-label nav-label-spaced">REQUEST MANAGEMENT</p>
+      
+        <a href="admin-overtime.html" class="nav-item" id="overtimeNav">
+          <span class="nav-icon">◴</span>
+          <span>Overtime Management</span>
+        </a>
+        
+      
+        <a href="admin-schedule-proposals.html" class="nav-item" id="scheduleProposalsNav">
+          <span class="nav-icon">⇄</span>
+          <span>Schedule Proposals</span>
+        </a>
+      
+        <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+      
+        <a href="admin-dtr.html" class="nav-item" id="dtrNav">
+          <span class="nav-icon">▤</span>
+          <span>DTR Management</span>
+        </a>
+      
+        <a href="#" class="nav-item" id="reportsNav">
+          <span class="nav-icon">▧</span>
+          <span>Reports</span>
+        </a>
+      
+        <a href="#" class="nav-item" id="settingsNav">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong> Need help? </strong>
+
+              <p>Contact system support.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span> Sign Out </span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =================================================
+           MAIN CONTENT
+      ================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+             TOP HEADER
+        ================================================== -->
+
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span> Administrator Portal </span>
+          </div>
+
+          <div class="header-actions">
+            <button
+              class="notification-button"
+              id="notificationButton"
+              aria-label="Notifications"
+            >
+            
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="adminAvatar">SA</div>
+              <div class="profile-info">
+                <strong id="headerAdminName"> System Administrator </strong>
+                <span id="headerAdminRole"> Administrator </span>
+              </div>
+
+              <span class="profile-arrow"> ▾ </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- =================================================
+             PAGE CONTENT
+        ================================================== -->
+
+        <div class="content-container">
+          <!-- =================================================
+               WELCOME
+          ================================================== -->
+
+          <section class="welcome-section">
+            <div>
+              <p class="welcome-label">ADMINISTRATOR DASHBOARD</p>
+
+              <h2>
+                Good day
+                <span id="welcomeAdminName"> </span>
+              </h2>
+
+              <p class="welcome-description">
+                Here's your attendance and workforce overview for today.
+              </p>
+            </div>
+
+            <div class="current-date">
+              <span class="date-icon"> ▣ </span>
+
+              <div>
+                <span> TODAY </span>
+
+                <strong id="currentDate"> September 7, 2026 </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================
+               ADMIN OVERVIEW
+          ================================================== -->
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h3>Attendance Overview</h3>
+                <p>Current attendance status for today.</p>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <!-- Total Employees -->
+
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon employee-icon">◎</div>
+                  <span class="summary-label"> TOTAL EMPLOYEES </span>
+                </div>
+
+                <strong class="summary-value" id="totalEmployees"> 0 </strong>
+                <span class="summary-subtext"> Registered employees </span>
+              </article>
+
+              <!-- Present Today -->
+
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon present-icon">✓</div>
+                  <span class="summary-label"> PRESENT TODAY </span>
+                </div>
+
+                <strong class="summary-value" id="presentToday"> 0 </strong>
+                <span class="summary-subtext"> Attendance recorded </span>
+              </article>
+
+              <!-- Pending -->
+
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon pending-icon">◷</div>
+                  <span class="summary-label"> PENDING REVIEW </span>
+                </div>
+
+                <strong class="summary-value" id="pendingReview"> 0 </strong>
+                <span class="summary-subtext"> Awaiting verification </span>
+              </article>
+
+              <!-- Late -->
+
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon late-icon">!</div>
+
+                  <span class="summary-label"> LATE TODAY </span>
+                </div>
+
+                <strong class="summary-value" id="lateToday"> 0 </strong>
+                <span class="summary-subtext"> Late arrivals </span>
+              </article>
+            </div>
+          </section>
+
+<!-- =================================================
+     REQUEST MANAGEMENT OVERVIEW
+================================================== -->
+<section class="section">
+<div class="section-heading">
+  <div>
+    <h3>Request Management</h3>
+    <p>Review employee applications and manage attendance records.</p>
+  </div>
+</div>
+
+<div class="summary-grid dashboard-action-grid">
+
+  <!-- Overtime Requests -->
+  <a href="admin-overtime.html" class="summary-card dashboard-action-card">
+    <div class="summary-card-top">
+      <div class="summary-icon pending-icon">◴</div>
+      <span class="summary-label">OVERTIME</span>
+    </div>
+
+    <strong class="summary-value" id="pendingOvertimeCount">0</strong>
+    <span class="summary-subtext">
+      Pending overtime applications
+    </span>
+  </a>
+
+  <!-- Schedule Proposals -->
+  <a href="admin-schedule-proposals.html" class="summary-card dashboard-action-card">
+    <div class="summary-card-top">
+      <div class="summary-icon verification-icon">⇄</div>
+      <span class="summary-label">SCHEDULE PROPOSALS</span>
+    </div>
+
+    <strong class="summary-value" id="pendingScheduleProposalCount">0</strong>
+    <span class="summary-subtext">
+      Pending employee proposals
+    </span>
+  </a>
+
+  <!-- DTR Management -->
+  <a href="admin-dtr.html" class="summary-card dashboard-action-card">
+    <div class="summary-card-top">
+      <div class="summary-icon location-icon">▤</div>
+      <span class="summary-label">DTR MANAGEMENT</span>
+    </div>
+
+    <strong class="summary-value">Generate DTR</strong>
+    <span class="summary-subtext">
+      Generate individual or batch attendance records.
+    </span>
+  </a>
+
+</div>
+</section>
+
+          <!-- =================================================
+               PENDING ATTENDANCE
+          ================================================== -->
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h3>Pending Attendance</h3>
+
+                <p>Attendance records waiting for administrator review.</p>
+              </div>
+
+              <span class="section-count" id="pendingCount"> 0 pending </span>
+            </div>
+
+            <div class="pending-table-wrapper">
+              <table class="pending-table">
+                <thead>
+                  <tr>
+                    <th>EMPLOYEE</th>
+                    <th>DATE</th>
+                    <th>TIME IN</th>
+                    <th>LOCATION</th>
+                    <th>STATUS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+
+                <tbody id="pendingAttendanceBody">
+                  <!-- Populated by admin.js -->
+                </tbody>
+              </table>
+
+              <!-- Empty State -->
+
+              <div class="empty-state" id="pendingEmptyState">
+                <div class="empty-icon">✓</div>
+
+                <strong> No pending attendance </strong>
+
+                <p>All attendance submissions have been reviewed.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================
+               TODAY'S SUMMARY
+          ================================================== -->
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h3>Today's Summary</h3>
+
+                <p>Attendance activity across the organization.</p>
+              </div>
+            </div>
+
+            <div class="admin-summary-grid">
+              <!-- Attendance Progress -->
+
+              <article class="admin-summary-card">
+                <div class="admin-summary-header">
+                  <div>
+                    <span class="admin-card-label"> ATTENDANCE </span>
+
+                    <h4>Today's attendance</h4>
+                  </div>
+
+                  <span class="admin-card-percentage" id="attendancePercentage">
+                    0%
+                  </span>
+                </div>
+
+                <div class="progress-track">
+                  <div class="progress-bar" id="attendanceProgress"></div>
+                </div>
+
+                <div class="progress-info">
+                  <span>
+                    <strong id="attendancePresent"> 0 </strong>
+                    present
+                  </span>
+
+                  <span>
+                    <strong id="attendanceTotal"> 0 </strong>
+                    employees
+                  </span>
+                </div>
+              </article>
+
+              <!-- Verification Status -->
+
+              <article class="admin-summary-card">
+                <div class="admin-summary-header">
+                  <div>
+                    <span class="admin-card-label"> VERIFICATION </span>
+
+                    <h4>Review status</h4>
+                  </div>
+                </div>
+
+                <div class="verification-stats">
+                  <div class="verification-stat">
+                    <span class="verification-stat-icon approved"> ✓ </span>
+
+                    <div>
+                      <strong id="approvedCount"> 0 </strong>
+
+                      <span> Approved </span>
+                    </div>
+                  </div>
+
+                  <div class="verification-stat">
+                    <span class="verification-stat-icon pending"> ◷ </span>
+
+                    <div>
+                      <strong id="verificationPendingCount"> 0 </strong>
+
+                      <span> Pending </span>
+                    </div>
+                  </div>
+
+                  <div class="verification-stat">
+                    <span class="verification-stat-icon rejected"> × </span>
+
+                    <div>
+                      <strong id="rejectedCount"> 0 </strong>
+
+                      <span> Rejected </span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- =================================================
+               RECENT ACTIVITY
+          ================================================== -->
+
+          <section class="section recent-section">
+            <div class="section-heading">
+              <div>
+                <h3>Recent Attendance Activity</h3>
+
+                <p>Latest attendance submissions and verification activity.</p>
+              </div>
+
+              <a href="#" class="view-all" id="viewAllAttendance">
+                View all →
+              </a>
+            </div>
+
+            <div class="attendance-table-wrapper">
+              <table class="attendance-table">
+                <thead>
+                  <tr>
+                    <th>EMPLOYEE</th>
+
+                    <th>DATE</th>
+
+                    <th>TIME IN</th>
+
+                    <th>VERIFICATION</th>
+
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+
+                <tbody id="recentAttendanceBody">
+                  <!-- Populated by admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- =================================================
+               ADMIN NOTICE
+          ================================================== -->
+
+          <section class="verification-notice admin-notice">
+            <div class="notice-icon">!</div>
+
+            <div>
+              <strong> Attendance verification </strong>
+
+              <p>
+                Employee attendance submissions include a selfie and GPS
+                location. Review pending submissions carefully before approving
+                or rejecting attendance records.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="main-footer">
+          <span> Attendify Administrator Portal </span>
+
+          <span> Version 1.0 </span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================================
+         MOBILE OVERLAY
+    ====================================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

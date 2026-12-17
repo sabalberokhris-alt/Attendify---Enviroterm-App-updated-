@@ -1,0 +1,369 @@
+/* ============================================================
+   ADMIN LOGIN
+   admin-login.css
+============================================================ */
+
+/* ============================================================
+   ADMIN BADGE
+============================================================ */
+
+.admin-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 5px 9px;
+
+  margin-bottom: 10px;
+
+  border-radius: 5px;
+
+  color: #0d4f83;
+
+  background: #eaf5ff;
+
+  border: 1px solid #d6ebfa;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+}
+
+/* ============================================================
+   ADMIN HEADING
+============================================================ */
+
+.admin-login-heading {
+  margin-bottom: 27px;
+}
+
+/* ============================================================
+   ADMIN FORM GROUP
+============================================================ */
+
+.admin-form-group {
+  margin-bottom: 21px;
+}
+
+.admin-form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #172b3a;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   ADMIN LABEL ROW
+============================================================ */
+
+.admin-label-row {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 8px;
+}
+
+.admin-label-row label {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   ADMIN FORGOT PASSWORD
+============================================================ */
+
+.admin-forgot-link {
+  color: #1769aa;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: 0.25s ease;
+}
+
+.admin-forgot-link:hover {
+  color: #0d4f83;
+}
+
+/* ============================================================
+   ADMIN INPUT
+============================================================ */
+
+.admin-input-wrapper {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+}
+
+.admin-input-icon {
+  position: absolute;
+
+  left: 15px;
+
+  width: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #1769aa;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  pointer-events: none;
+}
+
+.admin-input-wrapper input {
+  width: 100%;
+  height: 50px;
+
+  padding: 0 15px 0 50px;
+
+  border: 1px solid #dce5ec;
+
+  border-radius: 10px;
+
+  outline: none;
+
+  color: #172b3a;
+
+  background: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 14px;
+
+  transition: 0.25s ease;
+}
+
+.admin-input-wrapper input::placeholder {
+  color: #a4afb9;
+}
+
+.admin-input-wrapper input:hover {
+  border-color: #bdccd7;
+}
+
+.admin-input-wrapper input:focus {
+  border-color: #1769aa;
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.1);
+}
+
+/* ============================================================
+   ADMIN PASSWORD TOGGLE
+============================================================ */
+
+.admin-password-toggle {
+  position: absolute;
+
+  right: 13px;
+
+  border: none;
+
+  color: #1769aa;
+
+  background: transparent;
+
+  font-family: inherit;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.admin-password-toggle:hover {
+  color: #0d4f83;
+}
+
+/* ============================================================
+   ADMIN FORM MESSAGE
+============================================================ */
+
+.admin-form-message {
+  min-height: 0;
+
+  margin-bottom: 0;
+
+  color: #d64545;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+.admin-form-message:not(:empty) {
+  margin-bottom: 15px;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  background: #fff2f2;
+}
+
+/* ============================================================
+   ADMIN LOGIN BUTTON
+============================================================ */
+
+.admin-login-button {
+  position: relative;
+
+  width: 100%;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+
+  border-radius: 10px;
+
+  color: #ffffff;
+
+  background: linear-gradient(135deg, #1769aa, #0d4f83);
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.admin-login-button:hover {
+  transform: translateY(-1px);
+
+  box-shadow: 0 8px 20px rgba(23, 105, 170, 0.22);
+}
+
+.admin-login-button:active {
+  transform: translateY(0);
+}
+
+.admin-login-button:disabled {
+  opacity: 0.75;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+/* ============================================================
+   ADMIN LOADER
+============================================================ */
+
+.admin-button-loader {
+  display: none;
+
+  width: 17px;
+  height: 17px;
+
+  border: 2px solid rgba(255, 255, 255, 0.4);
+
+  border-top-color: #ffffff;
+
+  border-radius: 50%;
+
+  animation: adminSpin 0.7s linear infinite;
+}
+
+.admin-login-button.loading .admin-button-text {
+  display: none;
+}
+
+.admin-login-button.loading .admin-button-loader {
+  display: block;
+}
+
+@keyframes adminSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================
+   SECURITY NOTICE
+============================================================ */
+
+.admin-security-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin-top: 18px;
+
+  padding: 10px 11px;
+
+  border-radius: 8px;
+
+  background: #f7fafc;
+
+  border: 1px solid #e7edf2;
+
+  color: #7b8995;
+
+  font-size: 10px;
+
+  line-height: 1.5;
+}
+
+.security-icon {
+  width: 16px;
+  height: 16px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  background: #247a4a;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* ============================================================
+   ADMIN MODE BRAND
+============================================================ */
+
+.login-card.admin-mode .brand-icon {
+  background: linear-gradient(135deg, #1769aa, #0d4f83);
+}
+
+/* ============================================================
+   MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+  .admin-login-heading {
+    margin-bottom: 25px;
+  }
+
+  .admin-security-note {
+    font-size: 9.5px;
+  }
+}

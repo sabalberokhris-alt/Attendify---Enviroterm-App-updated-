@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employees | Attendify Admin</title>
+
+    <!-- EXISTING ADMIN STYLES -->
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin-attendance.css" />
+    <link rel="stylesheet" href="admin-schedules.css" />
+
+    <!-- EMPLOYEES PAGE STYLES -->
+    <link rel="stylesheet" href="admin-employees.css" />
+  </head>
+
+  <body>
+    <div class="app">
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+    <!-- =================================================
+         SIDEBAR
+    ================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+      <!-- Brand -->
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <span>✓</span>
+        </div>
+
+        <div class="brand-text">
+          <h1>Enviroterm Corp</h1>
+
+          <p>Administrator Portal</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <p class="nav-label">MAIN MENU</p>
+
+        <a href="admin.html" class="nav-item">
+          <span class="nav-icon">⌂</span>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="admin-attendance.html" class="nav-item" id="attendanceNav">
+          <span class="nav-icon">◷</span>
+          <span>Attendance</span>
+        </a>
+
+        <a href="admin-employees.html" class="nav-item" id="employeesNav">
+          <span class="nav-icon">◎</span>
+          <span>Employees</span>
+        </a>
+
+        <a href="admin-schedules.html" class="nav-item active" id="schedulesNav">
+          <span class="nav-icon">▣</span>
+          <span>Schedules</span>
+        </a>
+
+        <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+
+        <a href="#" class="nav-item" id="reportsNav">
+          <span class="nav-icon">▤</span>
+          <span>Reports</span>
+        </a>
+
+        <a href="#" class="nav-item" id="settingsNav">
+          <span class="nav-icon">⚙</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <!-- Sidebar Bottom -->
+      <div class="sidebar-bottom">
+        <div class="support-box">
+          <div class="support-icon">?</div>
+
+          <div>
+            <strong> Need help? </strong>
+
+            <p>Contact system support.</p>
+          </div>
+        </div>
+
+        <button class="logout-button" id="logoutButton">
+          <span>↪</span>
+
+          <span> Sign Out </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =================================================
+         MAIN CONTENT
+    ================================================== -->
+
+    <main class="main-content">
+      <!-- =================================================
+           TOP HEADER
+      ================================================== -->
+
+      <header class="top-header">
+        <button
+          class="mobile-menu-button"
+          id="mobileMenuButton"
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+
+        <div class="header-title">
+          <span> Administrator Portal </span>
+        </div>
+
+        <div class="header-actions">
+          <button
+            class="notification-button"
+            id="notificationButton"
+            aria-label="Notifications"
+          >
+          
+
+          <div class="header-divider"></div>
+
+          <button class="profile-button" id="profileButton">
+            <div class="avatar" id="adminAvatar">SA</div>
+
+            <div class="profile-info">
+              <strong id="headerAdminName"> System Administrator </strong>
+              <span id="headerAdminRole"> Administrator </span>
+            </div>
+
+            <span class="profile-arrow"> ▾ </span>
+          </button>
+        </div>
+      </header>
+
+        <!-- =====================================================
+     SCHEDULE MANAGEMENT CONTENT
+====================================================== -->
+
+<div class="content-container schedules-page">
+
+  <!-- PAGE INTRO -->
+  <section class="schedules-page-intro">
+
+    <div class="schedules-title-area">
+      <span class="page-eyebrow">ADMINISTRATION</span>
+
+      <h1>Schedules</h1>
+
+      <p>
+        Create and manage employee work schedules, shifts, and assigned working hours.
+      </p>
+    </div>
+
+    <button class="add-schedule-button" id="addScheduleButton">
+      <span>+</span>
+      <span>Add Schedule</span>
+    </button>
+
+  </section>
+
+
+  <!-- =================================================
+       SCHEDULE SUMMARY
+  ================================================== -->
+
+  <section class="schedule-summary-grid">
+
+    <!-- TOTAL EMPLOYEES -->
+    <div class="schedule-stat-card">
+
+      <div class="schedule-stat-top">
+        <span class="schedule-stat-label">
+          Total Employees
+        </span>
+
+        <div class="schedule-stat-icon blue">
+          👥
+        </div>
+      </div>
+
+      <strong
+        class="schedule-stat-number"
+        id="totalScheduleEmployees"
+      >
+        0
+      </strong>
+
+      <span class="schedule-stat-description">
+        Employee records
+      </span>
+
+    </div>
+
+
+    <!-- SCHEDULED TODAY -->
+    <div class="schedule-stat-card">
+
+      <div class="schedule-stat-top">
+        <span class="schedule-stat-label">
+          Scheduled Today
+        </span>
+
+        <div class="schedule-stat-icon green">
+          ✓
+        </div>
+      </div>
+
+      <strong
+        class="schedule-stat-number"
+        id="scheduledToday"
+      >
+        0
+      </strong>
+
+      <span class="schedule-stat-description">
+        Employees with schedules
+      </span>
+
+    </div>
+
+
+    <!-- NOT SCHEDULED -->
+    <div class="schedule-stat-card">
+
+      <div class="schedule-stat-top">
+        <span class="schedule-stat-label">
+          Not Scheduled
+        </span>
+
+        <div class="schedule-stat-icon orange">
+          !
+        </div>
+      </div>
+
+      <strong
+        class="schedule-stat-number"
+        id="notScheduledToday"
+      >
+        0
+      </strong>
+
+      <span class="schedule-stat-description">
+        No schedule assigned
+      </span>
+
+    </div>
+
+
+    <!-- SHIFTS -->
+    <div class="schedule-stat-card">
+
+      <div class="schedule-stat-top">
+        <span class="schedule-stat-label">
+          Active Shifts
+        </span>
+
+        <div class="schedule-stat-icon purple">
+          #
+        </div>
+      </div>
+
+      <strong
+        class="schedule-stat-number"
+        id="activeShiftCount"
+      >
+        0
+      </strong>
+
+      <span class="schedule-stat-description">
+        Available shift types
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =================================================
+       WEEK / DATE CONTROL
+  ================================================== -->
+
+  <section class="schedule-period-card">
+
+    <div class="schedule-period-left">
+
+      <span class="section-eyebrow">
+        SCHEDULE PERIOD
+      </span>
+
+      <h2 id="schedulePeriodTitle">
+        Current Week
+      </h2>
+
+      <p id="schedulePeriodRange">
+        Loading schedule period...
+      </p>
+
+    </div>
+
+
+    <div class="schedule-period-actions">
+
+      <button
+        class="period-button"
+        id="previousWeekButton"
+        type="button"
+        aria-label="Previous week"
+      >
+        ‹
+      </button>
+
+      <button
+        class="today-button"
+        id="todayButton"
+        type="button"
+      >
+        Today
+      </button>
+
+      <button
+        class="period-button"
+        id="nextWeekButton"
+        type="button"
+        aria-label="Next week"
+      >
+        ›
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =================================================
+       EMPLOYEE SCHEDULE DIRECTORY
+  ================================================== -->
+
+  <section class="schedules-card">
+
+    <!-- SECTION HEADER -->
+
+    <div class="schedules-card-header">
+
+      <div>
+
+        <span class="section-eyebrow">
+          DIRECTORY
+        </span>
+
+        <h2>
+          Employee Schedule
+        </h2>
+
+        <p>
+          View and manage assigned employee schedules.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         TOOLBAR
+    ================================================== -->
+
+    <div class="schedules-toolbar">
+
+      <!-- SEARCH -->
+
+      <div class="schedule-search">
+
+        <span class="schedule-search-icon">
+          ⌕
+        </span>
+
+        <input
+          type="text"
+          id="scheduleSearch"
+          placeholder="Search employee..."
+          autocomplete="off"
+        />
+
+      </div>
+
+
+      <!-- DEPARTMENT -->
+
+      <div class="schedule-filter">
+
+        <select id="scheduleDepartmentFilter">
+
+          <option value="all">
+            All Departments
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- SHIFT -->
+
+      <div class="schedule-filter">
+
+        <select id="scheduleShiftFilter">
+
+          <option value="all">
+            All Shifts
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- STATUS -->
+
+      <div class="schedule-filter">
+
+        <select id="scheduleStatusFilter">
+
+          <option value="all">
+            All Status
+          </option>
+
+          <option value="scheduled">
+            Scheduled
+          </option>
+
+          <option value="unscheduled">
+            Not Scheduled
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <!-- CLEAR -->
+
+      <button
+        class="clear-schedules-button"
+        id="clearScheduleFilters"
+        type="button"
+      >
+        Clear Filters
+      </button>
+
+    </div>
+
+
+    <!-- =================================================
+         SCHEDULE TABLE
+    ================================================== -->
+
+    <div class="schedules-table-wrapper">
+
+      <table class="schedules-table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Employee
+            </th>
+
+            <th>
+              Department
+            </th>
+
+            <th>
+              Monday
+            </th>
+
+            <th>
+              Tuesday
+            </th>
+
+            <th>
+              Wednesday
+            </th>
+
+            <th>
+              Thursday
+            </th>
+
+            <th>
+              Friday
+            </th>
+
+            <th>
+              Action
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="schedulesTableBody">
+
+          <!-- Generated by JavaScript -->
+
+        </tbody>
+
+      </table>
+
+
+      <!-- EMPTY STATE -->
+
+      <div
+        class="schedules-empty"
+        id="schedulesEmpty"
+      >
+
+        <div class="schedules-empty-icon">
+          ▣
+        </div>
+
+        <h3>
+          No schedules found
+        </h3>
+
+        <p>
+          No employee schedules match your current search or filters.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <!-- TABLE FOOTER -->
+
+    <div class="schedules-table-footer">
+
+      <span id="scheduleRecordCount">
+        Showing 0 employees
+      </span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =================================================
+       INFORMATION NOTICE
+  ================================================== -->
+
+  <section class="schedules-notice">
+
+    <div class="schedules-notice-icon">
+      i
+    </div>
+
+    <div>
+
+      <strong>
+        Schedule Management
+      </strong>
+
+      <p>
+        Employee schedules are used by Attendify to determine expected
+        working hours, attendance status, and schedule-based reporting.
+      </p>
+
+    </div>
+
+  </section>
+
+    <!-- =========================================================
+       ADD SCHEDULE MODAL
+  ========================================================== -->
+  <div
+    class="schedule-modal"
+    id="addScheduleModal"
+    aria-hidden="true"
+  >
+    <div
+      class="schedule-modal-backdrop"
+      id="addScheduleModalBackdrop"
+    ></div>
+
+    <div
+      class="schedule-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="addScheduleModalTitle"
+    >
+
+      <!-- MODAL HEADER -->
+      <div class="schedule-modal-header">
+
+        <div>
+          <span class="schedule-modal-eyebrow">
+            SCHEDULE MANAGEMENT
+          </span>
+
+          <h2 id="addScheduleModalTitle">
+            Add Employee Schedule
+          </h2>
+
+          <p>
+            Assign and configure the employee's working schedule.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="schedule-modal-close"
+          id="closeAddScheduleModal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+
+
+      <!-- MODAL BODY ------------------------------------------------>
+      <form id="addScheduleForm">
+        <div class="schedule-modal-body">
+
+          <!-- =================================================
+               BASIC INFORMATION
+          ================================================== -->
+
+          <div class="schedule-form-section">
+            <div class="schedule-form-section-title">
+              Schedule Information
+            </div>
+
+            <div class="schedule-form-grid">
+
+              <!-- EMPLOYEE -->
+              <div class="schedule-form-group schedule-form-full">
+
+                <label for="scheduleEmployee">
+                  Employee
+                  <span>*</span>
+                </label>
+
+                <select
+                  id="scheduleEmployee"
+                  required
+                >
+                  <option value="">
+                    Select Employee
+                  </option>
+                </select>
+              </div>
+
+
+              <!-- SCHEDULE TYPE -->
+              <div class="schedule-form-group">
+
+                <label for="scheduleType">
+                  Schedule Type
+                  <span>*</span>
+                </label>
+
+                <select
+                  id="scheduleType"
+                  required
+                >
+                  <option value="Fixed Schedule">
+                    Fixed Schedule
+                  </option>
+
+                  <option value="Rotating Shift">
+                    Rotating Shift
+                  </option>
+
+                  <option value="Custom Schedule">
+                    Custom Schedule
+                  </option>
+                </select>
+
+              </div>
+
+
+              <!-- WORK PATTERN -->
+              <div class="schedule-form-group">
+
+                <label for="scheduleWorkPattern">
+                  Work Pattern
+                </label>
+
+                <select id="scheduleWorkPattern">
+
+                  <option value="Monday – Friday">
+                    Monday – Friday
+                  </option>
+
+                  <option value="Monday – Saturday">
+                    Monday – Saturday
+                  </option>
+
+                  <option value="Sunday – Thursday">
+                    Sunday – Thursday
+                  </option>
+
+                  <option value="Weekly Rotation">
+                    Weekly Rotation
+                  </option>
+
+                  <option value="Custom">
+                    Custom
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <!-- EFFECTIVE FROM -->
+              <div class="schedule-form-group">
+
+                <label for="scheduleEffectiveFrom">
+                  Effective From
+                  <span>*</span>
+                </label>
+
+                <input
+                  type="date"
+                  id="scheduleEffectiveFrom"
+                  required
+                />
+
+              </div>
+
+
+              <!-- EFFECTIVE UNTIL -->
+              <div class="schedule-form-group">
+
+                <label for="scheduleEffectiveUntil">
+                  Effective Until
+                </label>
+
+                <input
+                  type="date"
+                  id="scheduleEffectiveUntil"
+                />
+
+                <small>
+                  Leave blank if there is no end date.
+                </small>
+
+              </div>
+
+
+              <!-- DAILY HOURS -->
+              <div class="schedule-form-group">
+
+                <label for="scheduleDailyHours">
+                  Daily Hours
+                </label>
+
+                <input
+                  type="number"
+                  id="scheduleDailyHours"
+                  min="0"
+                  max="24"
+                  step="0.5"
+                  value="8"
+                />
+
+              </div>
+
+
+              <!-- LOCATION -->
+              <div class="schedule-form-group">
+
+                <label for="scheduleWorkLocation">
+                  Work Location
+                </label>
+
+                <select id="scheduleWorkLocation">
+
+                  <option value="Office">
+                    Office
+                  </option>
+
+                  <option value="Field">
+                    Field
+                  </option>
+
+                  <option value="Remote">
+                    Remote
+                  </option>
+
+                  <option value="Hybrid">
+                    Hybrid
+                  </option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- =================================================
+               WEEKLY SCHEDULE
+          ================================================== -->
+
+          <div class="schedule-form-section">
+
+            <div class="schedule-form-section-heading">
+
+              <div>
+
+                <div class="schedule-form-section-title">
+                  Weekly Schedule
+                </div>
+
+                <p>
+                  Configure each day independently. Overnight
+                  shifts such as 22:00 – 07:00 are supported.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div class="weekly-editor">
+
+              <!-- MONDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Monday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="monday"
+                >
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                  <option value="Off">Rest Day</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="monday"
+                  value="08:00"
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="monday"
+                  value="17:00"
+                />
+
+              </div>
+
+
+              <!-- TUESDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Tuesday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="tuesday"
+                >
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                  <option value="Off">Rest Day</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="tuesday"
+                  value="08:00"
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="tuesday"
+                  value="17:00"
+                />
+
+              </div>
+
+
+              <!-- WEDNESDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Wednesday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="wednesday"
+                >
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                  <option value="Off">Rest Day</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="wednesday"
+                  value="08:00"
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="wednesday"
+                  value="17:00"
+                />
+
+              </div>
+
+
+              <!-- THURSDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Thursday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="thursday"
+                >
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                  <option value="Off">Rest Day</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="thursday"
+                  value="08:00"
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="thursday"
+                  value="17:00"
+                />
+
+              </div>
+
+
+              <!-- FRIDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Friday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="friday"
+                >
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                  <option value="Off">Rest Day</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="friday"
+                  value="08:00"
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="friday"
+                  value="17:00"
+                />
+
+              </div>
+
+
+              <!-- SATURDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Saturday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="saturday"
+                >
+                  <option value="Off">Rest Day</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="saturday"
+                  disabled
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="saturday"
+                  disabled
+                />
+
+              </div>
+
+              <!-- SUNDAY -->
+              <div class="schedule-day-editor">
+
+                <div class="schedule-day-name">
+                  Sunday
+                </div>
+
+                <select
+                  class="day-shift-select"
+                  data-day="sunday"
+                >
+                  <option value="Off">Rest Day</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                  <option value="Night">Night</option>
+                  <option value="Custom">Custom</option>
+                </select>
+
+                <input
+                  type="time"
+                  class="day-start-input"
+                  data-day="sunday"
+                  disabled
+                />
+
+                <span class="schedule-time-arrow">
+                  →
+                </span>
+
+                <input
+                  type="time"
+                  class="day-end-input"
+                  data-day="sunday"
+                  disabled
+                />
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- =================================================
+               BREAK
+          ================================================== -->
+
+          <div class="schedule-form-section">
+
+            <div class="schedule-form-section-title">
+              Break Period
+            </div>
+
+            <div class="schedule-form-grid schedule-break-grid">
+
+              <div class="schedule-form-group">
+
+                <label for="scheduleBreakStart">
+                  Break Start
+                </label>
+
+                <input
+                  type="time"
+                  id="scheduleBreakStart"
+                  value="12:00"
+                />
+
+              </div>
+
+
+              <div class="schedule-form-group">
+
+                <label for="scheduleBreakEnd">
+                  Break End
+                </label>
+
+                <input
+                  type="time"
+                  id="scheduleBreakEnd"
+                  value="13:00"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- MESSAGE -->
+          <div
+            class="schedule-form-message"
+            id="addScheduleMessage"
+          ></div>
+
+        </div>
+
+        <!-- =================================================
+             MODAL FOOTER
+        ================================================== -->
+        <div class="schedule-modal-footer">
+
+          <button
+            type="button"
+            class="schedule-modal-cancel"
+            id="cancelAddSchedule"
+          >
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="schedule-modal-save"
+            id="saveScheduleButton"
+          >
+            Save Schedule
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+
+    <span>
+      © 2026 Enviroterm Corporation
+    </span>
+
+    <span>
+      Attendify Administration Portal
+    </span>
+
+  </footer>
+
+</div>
+
+    <script src="admin-employees.js"></script>
+    <script src="employees.js"></script>
+    <script src="admin-schedules.js"></script>
+  </body>
+</html>

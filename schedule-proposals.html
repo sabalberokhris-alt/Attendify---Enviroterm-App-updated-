@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schedule Proposals | Enviroterm Corp</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="schedule-proposal.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><span>✓</span></div>
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Employee Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="myattendance.html" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span>My Attendance</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>My Schedule</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">APPLICATIONS & RECORDS</p>
+
+          <a href="overtime.html" class="nav-item">
+            <span class="nav-icon">◴</span>
+            <span>Overtime Applications</span>
+          </a>
+
+          <a href="schedule-proposals.html" class="nav-item active">
+            <span class="nav-icon">⇄</span>
+            <span>Schedule Proposals</span>
+          </a>
+
+          <a href="mydtr.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>My DTR</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>My Profile</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span><span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span>Employee Portal</span>
+          </div>
+
+          <div class="header-actions">
+            <button
+              class="notification-button"
+              aria-label="Notifications"
+            ></button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar">CD</div>
+
+              <div class="profile-info">
+                <strong id="headerEmployeeName">Employee</strong>
+                <span>Employee</span>
+              </div>
+
+              <span class="profile-arrow">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-container proposal-page">
+          <section class="proposal-page-header">
+            <div>
+              <p class="page-label">SCHEDULE MANAGEMENT</p>
+              <h2>For Approval: Manpower Schedule</h2>
+              <p class="page-description">
+                Request a temporary or recurring change to your assigned work
+                schedule.
+              </p>
+            </div>
+            <div class="proposal-header-note">
+              <span>i</span>
+              <div>
+                <strong>Administrator approval required</strong>
+                <p>
+                  Your assigned schedule will not change until your proposal is
+                  approved.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div class="proposal-layout">
+            <section class="proposal-card">
+              <div class="proposal-card-heading">
+                <div>
+                  <h3>Submit a proposal</h3>
+                  <p>
+                    Complete the details below and send your request for review.
+                  </p>
+                </div>
+                <span class="required-note">* Required</span>
+              </div>
+
+              <form id="proposalForm">
+                <div id="revisionNotice" class="revision-notice" hidden>
+                  <div>
+                    <strong>Revision requested by administrator</strong>
+                    <p id="revisionRemarks"></p>
+                  </div>
+                  <button type="button" id="cancelRevisionButton">
+                    Cancel revision
+                  </button>
+                </div>
+
+                <div class="form-section">
+                  <h4>1. Proposal details</h4>
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>Proposal type <b>*</b></span>
+                      <select id="proposalType" required>
+                        <option value="Temporary">Temporary</option>
+                        <option value="Recurring">Recurring</option>
+                      </select>
+                      <small
+                        >Temporary changes apply only within the selected date
+                        range.</small
+                      >
+                    </label>
+
+                    <label class="field">
+                      <span>Effective date <b>*</b></span>
+                      <input type="date" id="effectiveDate" required />
+                    </label>
+
+                    <label class="field temporary-only" id="endDateField">
+                      <span>End date <b>*</b></span>
+                      <input type="date" id="endDate" required />
+                    </label>
+
+                    <label class="field">
+                      <span>Work pattern</span>
+                      <select id="workPattern">
+                        <option>Monday – Friday</option>
+                        <option>Monday – Saturday</option>
+                        <option>Rotating / Shift-based</option>
+                        <option>Custom days</option>
+                      </select>
+                    </label>
+
+                    <label class="field">
+                      <span>Work location</span>
+                      <select id="workLocation">
+                        <option>Office</option>
+                        <option>Work from home</option>
+                        <option>Field / Client site</option>
+                        <option>Hybrid</option>
+                      </select>
+                    </label>
+
+                    <label class="field">
+                      <span>Daily working hours</span>
+                      <input
+                        type="number"
+                        id="dailyHours"
+                        min="1"
+                        max="16"
+                        step="0.5"
+                        value="8"
+                      />
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <div class="section-heading-row">
+                    <div>
+                      <h4>2. Proposed weekly schedule</h4>
+                      <p>
+                        Choose the shift and hours for each working day. Select
+                        Off for rest days.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      class="text-button"
+                      id="copyMondayButton"
+                    >
+                      Copy Monday to weekdays
+                    </button>
+                  </div>
+
+                  <div class="shift-grid" id="shiftGrid">
+                    <div class="shift-row" data-day="monday">
+                      <strong>Monday</strong>
+                      <select class="day-shift">
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                        <option>Off</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Monday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Monday end"
+                      />
+                    </div>
+                    <div class="shift-row" data-day="tuesday">
+                      <strong>Tuesday</strong>
+                      <select class="day-shift">
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                        <option>Off</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Tuesday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Tuesday end"
+                      />
+                    </div>
+                    <div class="shift-row" data-day="wednesday">
+                      <strong>Wednesday</strong>
+                      <select class="day-shift">
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                        <option>Off</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Wednesday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Wednesday end"
+                      />
+                    </div>
+                    <div class="shift-row" data-day="thursday">
+                      <strong>Thursday</strong>
+                      <select class="day-shift">
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                        <option>Off</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Thursday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Thursday end"
+                      />
+                    </div>
+                    <div class="shift-row" data-day="friday">
+                      <strong>Friday</strong>
+                      <select class="day-shift">
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                        <option>Off</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Friday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Friday end"
+                      />
+                    </div>
+                    <div class="shift-row" data-day="saturday">
+                      <strong>Saturday</strong>
+                      <select class="day-shift">
+                        <option>Off</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Saturday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Saturday end"
+                      />
+                    </div>
+                    <div class="shift-row" data-day="sunday">
+                      <strong>Sunday</strong>
+                      <select class="day-shift">
+                        <option>Off</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                      </select>
+                      <input
+                        class="day-start"
+                        type="time"
+                        value="08:00"
+                        aria-label="Sunday start"
+                      />
+                      <span>to</span>
+                      <input
+                        class="day-end"
+                        type="time"
+                        value="17:00"
+                        aria-label="Sunday end"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="form-grid break-grid">
+                    <label class="field"
+                      ><span>Break starts</span
+                      ><input type="time" id="breakStart" value="12:00"
+                    /></label>
+                    <label class="field"
+                      ><span>Break ends</span
+                      ><input type="time" id="breakEnd" value="13:00"
+                    /></label>
+                  </div>
+                </div>
+
+                <div class="form-section">
+                  <h4>3. Reason and supporting documents</h4>
+                  <label class="field full-field">
+                    <span>Reason for this proposal <b>*</b></span>
+                    <textarea
+                      id="proposalReason"
+                      rows="4"
+                      maxlength="1000"
+                      placeholder="Explain why you are requesting this schedule change..."
+                      required
+                    ></textarea>
+                    <small
+                      ><span id="reasonCount">0</span>/1000 characters</small
+                    >
+                  </label>
+
+                  <label class="field full-field">
+                    <span>Attachments (optional)</span>
+                    <input
+                      type="file"
+                      id="proposalAttachments"
+                      multiple
+                      accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"
+                    />
+                    <small
+                      >You may attach multiple supporting files. Maximum 8 MB
+                      per file. Avoid uploading sensitive personal documents
+                      unless required.</small
+                    >
+                  </label>
+                  <div id="attachmentList" class="attachment-list"></div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="reset" class="secondary-button">
+                    Clear form
+                  </button>
+                  <button type="submit" class="primary-button">
+                    Submit proposal <span>→</span>
+                  </button>
+                </div>
+                <p id="formMessage" class="form-message" role="status"></p>
+              </form>
+            </section>
+
+            <aside class="proposal-side">
+              <section class="side-info-card">
+                <div class="side-info-icon">✓</div>
+                <h3>What happens next?</h3>
+                <ol>
+                  <li>
+                    <b>Submit</b><span>Your request is saved as Pending.</span>
+                  </li>
+                  <li>
+                    <b>Review</b
+                    ><span
+                      >Your administrator checks the proposed schedule.</span
+                    >
+                  </li>
+                  <li>
+                    <b>Decision</b
+                    ><span
+                      >You’ll see the result and any administrator remarks
+                      here.</span
+                    >
+                  </li>
+                </ol>
+              </section>
+              <section class="side-info-card muted-info">
+                <h3>Important</h3>
+                <p>
+                  Submitting a proposal does not change your current schedule.
+                  Continue following your assigned schedule unless your
+                  administrator approves the request.
+                </p>
+              </section>
+            </aside>
+          </div>
+
+          <section class="proposal-card submissions-card">
+            <div class="proposal-card-heading">
+              <div>
+                <h3>My submitted proposals</h3>
+                <p>Track your schedule requests and administrator feedback.</p>
+              </div>
+              <select id="myProposalFilter" class="compact-select">
+                <option value="All">All statuses</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+                <option>Returned for Revision</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="proposal-table">
+                <thead>
+                  <tr>
+                    <th>Proposal ID</th>
+                    <th>Type</th>
+                    <th>Effective period</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Admin remarks</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="myProposalsBody"></tbody>
+              </table>
+            </div>
+
+            <div class="empty-state" id="myProposalsEmpty">
+              <span>▤</span>
+              <strong>No proposals yet</strong>
+              <p>Your submitted schedule proposals will appear here.</p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="main-footer">
+          <span>Attendify Employee Attendance System</span>
+          <span>Version 1.0</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="schedule-proposal.js"></script>
+  </body>
+</html>

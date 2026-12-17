@@ -1,0 +1,948 @@
+/* =========================================================
+   ATTENDIFY — ADMIN OVERTIME MANAGEMENT
+========================================================= */
+
+.admin-overtime-page {
+  max-width: 1400px;
+}
+
+/* PAGE HEADER */
+
+.admin-overtime-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+.admin-overtime-header h2 {
+  font-size: 27px;
+  letter-spacing: -0.6px;
+}
+
+.admin-overtime-header p {
+  margin-top: 7px;
+  color: var(--text-medium);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-overtime-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.admin-overtime-date > span {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.admin-overtime-date small,
+.admin-overtime-date strong {
+  display: block;
+}
+
+.admin-overtime-date small {
+  margin-bottom: 3px;
+  color: var(--text-light);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.admin-overtime-date strong {
+  font-size: 11px;
+}
+
+/* SUMMARY */
+
+.admin-ot-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.admin-ot-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.admin-ot-summary-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-ot-summary-icon.blue {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.admin-ot-summary-icon.amber {
+  color: var(--warning);
+  background: var(--warning-light);
+}
+
+.admin-ot-summary-icon.green {
+  color: var(--success);
+  background: var(--success-light);
+}
+
+.admin-ot-summary-icon.red {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.admin-ot-summary-card span {
+  display: block;
+  color: var(--text-light);
+  font-size: 9px;
+}
+
+.admin-ot-summary-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 21px;
+}
+
+/* MAIN PANEL */
+
+.admin-ot-panel {
+  margin-bottom: 25px;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.admin-ot-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.admin-ot-panel-heading h3 {
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+
+.admin-ot-panel-heading p {
+  margin-top: 5px;
+  color: var(--text-light);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.admin-ot-record-count {
+  color: var(--text-light);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* FILTERS */
+
+.admin-ot-filter-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.admin-ot-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 8px;
+  min-width: 180px;
+  padding: 0 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.admin-ot-search span {
+  color: var(--text-light);
+  font-size: 17px;
+}
+
+.admin-ot-search input {
+  width: 100%;
+  height: 38px;
+  border: none;
+  outline: none;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 10px;
+}
+
+.admin-ot-filter-row select {
+  min-width: 155px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text-medium);
+  background: white;
+  font-family: inherit;
+  font-size: 10px;
+}
+
+/* TABLE */
+
+.admin-ot-table-wrapper {
+  position: relative;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin-ot-table {
+  width: 100%;
+  min-width: 1100px;
+  border-collapse: collapse;
+}
+
+.admin-ot-table th {
+  padding: 13px 14px;
+  color: #98a5af;
+  background: #f9fbfc;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-ot-table td {
+  padding: 13px 14px;
+  border-top: 1px solid #edf1f4;
+  color: var(--text-medium);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.admin-ot-table td strong {
+  display: block;
+  color: var(--text-dark);
+  font-size: 9px;
+}
+
+.admin-ot-employee-cell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.admin-ot-employee-cell > div:last-child {
+  min-width: 0;
+}
+
+.admin-ot-employee-cell span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-light);
+  font-size: 8px;
+}
+
+.admin-ot-avatar {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* STATUS BADGES */
+
+.admin-ot-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.admin-ot-status.pending {
+  color: var(--warning);
+  background: var(--warning-light);
+}
+
+.admin-ot-status.approved {
+  color: var(--success);
+  background: var(--success-light);
+}
+
+.admin-ot-status.rejected {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.admin-ot-status.returned-for-revision {
+  color: #6c5aa7;
+  background: #f1edff;
+}
+
+/* REVIEW BUTTON */
+
+.admin-ot-review-button {
+  min-height: 29px;
+  padding: 0 11px;
+  border: 1px solid #d8e7f2;
+  border-radius: 7px;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-ot-review-button:hover {
+  color: white;
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.admin-ot-reviewed-label {
+  color: var(--text-light);
+  font-size: 9px;
+}
+
+/* EMPTY STATE */
+
+.admin-ot-empty {
+  display: none;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.admin-ot-empty.visible {
+  display: block;
+}
+
+.admin-ot-empty > div {
+  margin-bottom: 10px;
+  color: #a7b6c2;
+  font-size: 30px;
+}
+
+.admin-ot-empty strong {
+  display: block;
+  font-size: 12px;
+}
+
+.admin-ot-empty p {
+  margin-top: 5px;
+  color: var(--text-light);
+  font-size: 10px;
+}
+
+.admin-ot-table-footer {
+  padding-top: 13px;
+  color: var(--text-light);
+  font-size: 9px;
+}
+
+/* NOTICE */
+
+.admin-ot-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid #dcecf7;
+  border-radius: 11px;
+  background: #f5fbff;
+}
+
+.admin-ot-notice .notice-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-ot-notice strong {
+  display: block;
+  font-size: 10px;
+}
+
+.admin-ot-notice p {
+  margin-top: 4px;
+  color: var(--text-medium);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   REVIEW MODAL
+========================================================= */
+
+.admin-ot-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.admin-ot-modal.open {
+  display: flex;
+}
+
+.admin-ot-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 35, 50, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+.admin-ot-modal-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 20px 60px rgba(15, 35, 50, 0.2);
+  animation: adminOTModalIn 0.22s ease;
+}
+
+@keyframes adminOTModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.admin-ot-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-ot-modal-header p {
+  margin-bottom: 5px;
+  color: var(--primary);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.admin-ot-modal-header h3 {
+  font-size: 16px;
+}
+
+.admin-ot-modal-close {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  color: var(--text-medium);
+  background: #f3f6f8;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.admin-ot-modal-close:hover {
+  color: var(--danger);
+  background: #fff2f2;
+}
+
+.admin-ot-modal-body {
+  overflow-y: auto;
+  padding: 22px 23px;
+}
+
+/* EMPLOYEE SUMMARY */
+
+.admin-ot-employee-summary {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.admin-ot-employee-avatar {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-ot-employee-summary strong {
+  display: block;
+  font-size: 12px;
+}
+
+.admin-ot-employee-summary span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-light);
+  font-size: 9px;
+}
+
+/* REVIEW DETAILS */
+
+.admin-ot-review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-ot-review-grid > div {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.admin-ot-review-grid span,
+.admin-ot-review-grid strong {
+  display: block;
+}
+
+.admin-ot-review-grid span,
+.admin-ot-reason > span {
+  margin-bottom: 6px;
+  color: var(--text-light);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.admin-ot-review-grid strong {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.admin-ot-reason {
+  margin-bottom: 20px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #f7f9fb;
+}
+
+.admin-ot-reason > span {
+  display: block;
+}
+
+.admin-ot-reason p {
+  color: var(--text-medium);
+  font-size: 10px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+/* DECISION FORM */
+
+.admin-ot-form-group {
+  margin-bottom: 16px;
+}
+
+.admin-ot-form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-ot-form-group input,
+.admin-ot-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dce4eb;
+  border-radius: 8px;
+  outline: none;
+  color: var(--text-dark);
+  background: white;
+  font-family: inherit;
+  font-size: 11px;
+}
+
+.admin-ot-form-group input {
+  min-height: 41px;
+}
+
+.admin-ot-form-group textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.admin-ot-form-group input:focus,
+.admin-ot-form-group textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.09);
+}
+
+.admin-ot-form-group small {
+  display: block;
+  margin-top: 6px;
+  color: var(--text-light);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.admin-ot-modal-message {
+  display: none;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--danger);
+  background: #fff2f2;
+  font-size: 10px;
+}
+
+.admin-ot-modal-message.visible {
+  display: block;
+}
+
+/* DECISION BUTTONS */
+
+.admin-ot-decision-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 17px;
+  border-top: 1px solid #edf1f4;
+}
+
+.decision-button {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.decision-button.reject {
+  color: var(--danger);
+  border-color: #f1d6d6;
+  background: #fff5f5;
+}
+
+.decision-button.reject:hover {
+  color: white;
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
+.decision-button.return {
+  color: #6c5aa7;
+  border-color: #e2daf8;
+  background: #f5f1ff;
+}
+
+.decision-button.return:hover {
+  color: white;
+  border-color: #6c5aa7;
+  background: #6c5aa7;
+}
+
+.decision-button.approve {
+  color: white;
+  background: var(--success);
+}
+
+.decision-button.approve:hover {
+  background: #176b40;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .admin-ot-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-overtime-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-overtime-date {
+    width: 100%;
+  }
+
+  .admin-ot-panel {
+    padding: 18px;
+  }
+
+  .admin-ot-filter-row {
+    flex-direction: column;
+  }
+
+  .admin-ot-filter-row select {
+    min-height: 38px;
+  }
+
+  .admin-ot-modal-card {
+    max-height: 94vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-ot-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-ot-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-ot-modal {
+    padding: 10px;
+  }
+
+  .admin-ot-modal-header,
+  .admin-ot-modal-body {
+    padding: 17px;
+  }
+
+  .admin-ot-decision-actions {
+    flex-direction: column;
+  }
+
+  .decision-button {
+    width: 100%;
+  }
+
+  .admin-overtime-header h2 {
+    font-size: 23px;
+  }
+}
+
+/* =========================================================
+   MULTI-DAY OT ADMIN REVIEW
+   Append to admin-overtime.css
+========================================================= */
+
+.admin-ot-review-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.admin-ot-review-section-heading span {
+  display: block;
+  color: var(--text-primary, #253044);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.admin-ot-review-section-heading p {
+  margin: 5px 0 0;
+  color: var(--text-muted, #7b8494);
+  font-size: 12px;
+}
+
+.admin-ot-daily-review,
+.admin-ot-attachments {
+  margin-top: 22px;
+}
+
+.admin-ot-daily-schedule {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-color, #e5e9f0);
+  border-radius: 9px;
+}
+
+.admin-ot-daily-table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  background: var(--card-background, #fff);
+}
+
+.admin-ot-daily-table th {
+  padding: 12px;
+  color: var(--text-secondary, #596579);
+  background: var(--surface-soft, #f8fafc);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.admin-ot-daily-table td {
+  padding: 12px;
+  border-top: 1px solid var(--border-color, #e5e9f0);
+  color: var(--text-primary, #253044);
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.admin-ot-daily-approval-input {
+  width: 100px;
+  min-width: 80px;
+  padding: 8px 9px;
+  border: 1px solid var(--border-color, #dfe4ec);
+  border-radius: 7px;
+  color: var(--text-primary, #253044);
+  background: var(--card-background, #fff);
+  font: inherit;
+  font-size: 13px;
+}
+
+.admin-ot-daily-approval-input:focus {
+  outline: none;
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.admin-ot-approved-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 13px 15px;
+  border: 1px solid var(--border-color, #e5e9f0);
+  border-radius: 8px;
+  background: var(--surface-soft, #f8fafc);
+}
+
+.admin-ot-approved-total span {
+  color: var(--text-secondary, #596579);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-ot-approved-total strong {
+  color: var(--success, #16834a);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-ot-attachment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--border-color, #e5e9f0);
+  border-radius: 8px;
+  background: var(--surface-soft, #f8fafc);
+}
+
+.admin-ot-attachment-details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.admin-ot-attachment-details strong {
+  overflow-wrap: anywhere;
+  color: var(--text-primary, #253044);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-ot-attachment-details small {
+  color: var(--text-muted, #7b8494);
+  font-size: 11px;
+}
+
+.admin-ot-attachment-button {
+  flex-shrink: 0;
+  padding: 8px 11px;
+  border: 1px solid var(--border-color, #dfe4ec);
+  border-radius: 7px;
+  color: var(--primary-color, #2563eb);
+  background: var(--card-background, #fff);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-ot-attachment-button:hover {
+  background: var(--surface-soft, #f8fafc);
+}
+.admin-ot-attachment-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+@media (max-width: 560px) {
+  .admin-ot-attachment-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .admin-ot-attachment-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My DTR | Enviroterm Corp</title>
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="mydtr.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><span>✓</span></div>
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Employee Portal</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+          <a href="dashboard.html" class="nav-item"
+            ><span class="nav-icon">⌂</span><span>Dashboard</span></a
+          >
+          <a href="myattendance.html" class="nav-item"
+            ><span class="nav-icon">◷</span><span>My Attendance</span></a
+          >
+          <a href="schedule.html" class="nav-item"
+            ><span class="nav-icon">▣</span><span>My Schedule</span></a
+          >
+          <p class="nav-label nav-label-spaced">APPLICATIONS &amp; RECORDS</p>
+          <a href="overtime.html" class="nav-item"
+            ><span class="nav-icon">◴</span
+            ><span>Overtime Applications</span></a
+          >
+          <a href="schedule-proposals.html" class="nav-item"
+            ><span class="nav-icon">⇄</span><span>Schedule Proposals</span></a
+          >
+          <a href="mydtr.html" class="nav-item active"
+            ><span class="nav-icon">▤</span><span>My DTR</span></a
+          >
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+          <a href="#" class="nav-item"
+            ><span class="nav-icon">◎</span><span>My Profile</span></a
+          >
+          <a href="#" class="nav-item"
+            ><span class="nav-icon">⚙</span><span>Settings</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span><span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+          <div class="header-title">
+            <span>Employee Portal</span>
+          </div>
+          <div class="header-actions">
+            <div class="header-divider"></div>
+            <button class="profile-button" id="profileButton" type="button">
+              <div class="avatar" id="headerAvatar">EM</div>
+              <div class="profile-info">
+                <strong id="headerEmployeeName">Employee</strong
+                ><span>Employee</span>
+              </div>
+              <span class="profile-arrow">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-container dtr-page">
+          <section class="dtr-page-header">
+            <div>
+              <p class="page-label">ATTENDANCE RECORDS</p>
+              <h2>My Daily Time Record</h2>
+              <p class="page-description">
+                Review your recorded attendance, working hours, and approved
+                overtime.
+              </p>
+            </div>
+            <div class="dtr-header-note">
+              <span>▤</span>
+              <div>
+                <strong>Personal attendance record</strong>
+                <p>Only your own attendance records are shown here.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="dtr-period-panel">
+            <div class="dtr-period-heading">
+              <div>
+                <h3>Reporting period</h3>
+                <p>Select a month or specify a custom date range.</p>
+              </div>
+              <span class="dtr-period-tag" id="periodLabel">Monthly view</span>
+            </div>
+            <div class="dtr-period-controls">
+              <label class="dtr-field" for="periodType"
+                >Period type
+                <select id="periodType">
+                  <option value="month">Monthly</option>
+                  <option value="custom">Custom date range</option>
+                </select>
+              </label>
+              <label class="dtr-field" id="monthField" for="monthPicker"
+                >Month
+                <input type="month" id="monthPicker" />
+              </label>
+              <div class="dtr-custom-range" id="customRange" hidden>
+                <label class="dtr-field" for="startDate"
+                  >From<input type="date" id="startDate"
+                /></label>
+                <label class="dtr-field" for="endDate"
+                  >To<input type="date" id="endDate"
+                /></label>
+              </div>
+              <div class="dtr-period-action">
+                <button
+                  type="button"
+                  class="dtr-button secondary"
+                  id="applyPeriodButton"
+                >
+                  Apply period
+                </button>
+              </div>
+            </div>
+            <p class="dtr-validation" id="periodMessage" role="status"></p>
+          </section>
+
+          <section class="dtr-summary-grid" aria-label="Attendance summary">
+            <article class="dtr-stat-card">
+              <div class="dtr-stat-top">
+                <span class="dtr-stat-icon green">✓</span
+                ><span class="dtr-stat-label">DAYS PRESENT</span>
+              </div>
+              <strong id="presentTotal">0</strong
+              ><small>Recorded present days</small>
+            </article>
+            <article class="dtr-stat-card">
+              <div class="dtr-stat-top">
+                <span class="dtr-stat-icon red">!</span
+                ><span class="dtr-stat-label">DAYS ABSENT</span>
+              </div>
+              <strong id="absentTotal">0</strong
+              ><small>Recorded absent days</small>
+            </article>
+            <article class="dtr-stat-card">
+              <div class="dtr-stat-top">
+                <span class="dtr-stat-icon blue">◷</span
+                ><span class="dtr-stat-label">REGULAR HOURS</span>
+              </div>
+              <strong id="regularHoursTotal">0h 00m</strong
+              ><small>Net recorded working hours</small>
+            </article>
+            <article class="dtr-stat-card">
+              <div class="dtr-stat-top">
+                <span class="dtr-stat-icon purple">＋</span
+                ><span class="dtr-stat-label">APPROVED OVERTIME</span>
+              </div>
+              <strong id="overtimeTotal">0h 00m</strong
+              ><small>Administrator-approved hours</small>
+            </article>
+          </section>
+
+          <section class="dtr-records-panel">
+            <div class="dtr-panel-heading">
+              <div>
+                <h3>Daily attendance records</h3>
+                <p id="recordsSubtitle">
+                  Your attendance entries for the selected period.
+                </p>
+              </div>
+              <span class="dtr-record-count" id="recordCount">0 records</span>
+            </div>
+            <div class="dtr-table-toolbar">
+              <label class="dtr-field dtr-status-filter" for="statusFilter"
+                >Attendance status
+                <select id="statusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="present">Present</option>
+                  <option value="late">Late</option>
+                  <option value="absent">Absent</option>
+                  <option value="incomplete">Incomplete</option>
+                </select>
+              </label>
+              <div class="dtr-export-actions">
+                <button
+                  type="button"
+                  class="dtr-button export-pdf"
+                  id="exportPdfButton"
+                >
+                  <span>▧</span> Export PDF
+                </button>
+                <button
+                  type="button"
+                  class="dtr-button export-excel"
+                  id="exportExcelButton"
+                >
+                  <span>▦</span> Export Excel
+                </button>
+              </div>
+            </div>
+            <div class="dtr-table-wrap">
+              <table class="dtr-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>SCHEDULED SHIFT</th>
+                    <th>TIME IN</th>
+                    <th>TIME OUT</th>
+                    <th>WORKING HOURS</th>
+                    <th>OVERTIME</th>
+                    <th>STATUS</th>
+                    <th>REMARKS</th>
+                  </tr>
+                </thead>
+                <tbody id="dtrTableBody"></tbody>
+              </table>
+              <div class="dtr-empty" id="dtrEmpty">
+                <span>▤</span><strong>No DTR records found</strong>
+                <p>There are no attendance entries for the selected period.</p>
+              </div>
+            </div>
+            <div class="dtr-table-footer">
+              <span id="tableFooterCount">Showing 0 records</span
+              ><span
+                >Times are displayed using your recorded attendance
+                entries.</span
+              >
+            </div>
+          </section>
+
+          <section class="dtr-monthly-totals">
+            <div class="dtr-monthly-heading">
+              <div>
+                <h3>Period totals</h3>
+                <p id="totalsPeriodText">
+                  Summary for the selected reporting period.
+                </p>
+              </div>
+              <span class="dtr-total-icon">∑</span>
+            </div>
+            <div class="dtr-total-grid">
+              <div>
+                <span>Regular working hours</span
+                ><strong id="totalRegularBottom">0h 00m</strong>
+              </div>
+              <div>
+                <span>Approved overtime</span
+                ><strong id="totalOTBottom">0h 00m</strong>
+              </div>
+              <div>
+                <span>Late occurrences</span
+                ><strong id="totalLateBottom">0</strong>
+              </div>
+              <div>
+                <span>Absences</span><strong id="totalAbsentBottom">0</strong>
+              </div>
+              <div>
+                <span>Incomplete records</span
+                ><strong id="totalIncompleteBottom">0</strong>
+              </div>
+            </div>
+            <p class="dtr-total-note">
+              Working hours are calculated from recorded time-in and time-out,
+              less the applicable scheduled break. Overtime includes approved
+              entries only.
+            </p>
+          </section>
+
+          <section class="dtr-notice">
+            <div class="notice-icon">!</div>
+            <div>
+              <strong>Need to correct an attendance record?</strong>
+              <p>
+                Your DTR is read-only. If you believe an entry is incorrect,
+                please contact your administrator for review.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="main-footer">
+          <span>Attendify Employee Attendance System</span
+          ><span>Version 1.0</span>
+        </footer>
+      </main>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <script src="mydtr.js"></script>
+  </body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Overtime Applications | Enviroterm Corp</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="overtime.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><span>✓</span></div>
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Employee Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="myattendance.html" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span>My Attendance</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>My Schedule</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">APPLICATIONS & RECORDS</p>
+
+          <a href="overtime.html" class="nav-item active">
+            <span class="nav-icon">◴</span>
+            <span>Overtime Applications</span>
+          </a>
+
+          <a href="schedule-proposals.html" class="nav-item">
+            <span class="nav-icon">⇄</span>
+            <span>Schedule Proposals</span>
+          </a>
+
+          <a href="mydtr.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>My DTR</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>My Profile</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span>Employee Portal</span>
+          </div>
+
+          <div class="header-actions">
+            <button
+              class="notification-button"
+              id="notificationButton"
+              aria-label="Notifications"
+            >
+              🔔
+              <span class="notification-dot"></span>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="headerAvatar">CD</div>
+
+              <div class="profile-info">
+                <strong id="headerEmployeeName">Employee</strong>
+                <span>Employee</span>
+              </div>
+
+              <span class="profile-arrow">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="content-container overtime-page">
+          <!-- PAGE TITLE -->
+          <section class="overtime-page-header">
+            <div>
+              <p class="page-label">APPLICATIONS & RECORDS</p>
+              <h2>Overtime Applications</h2>
+              <p>
+                Submit overtime requests and monitor the status of your
+                applications.
+              </p>
+            </div>
+
+            <div class="overtime-date">
+              <span>▣</span>
+              <div>
+                <small>TODAY</small>
+                <strong id="currentDate">—</strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- SUMMARY -->
+          <section class="overtime-summary-grid">
+            <article class="overtime-summary-card">
+              <div class="overtime-summary-icon blue">▤</div>
+              <div>
+                <span>Total Applications</span>
+                <strong id="totalApplications">0</strong>
+              </div>
+            </article>
+
+            <article class="overtime-summary-card">
+              <div class="overtime-summary-icon amber">◷</div>
+              <div>
+                <span>Pending Review</span>
+                <strong id="pendingApplications">0</strong>
+              </div>
+            </article>
+
+            <article class="overtime-summary-card">
+              <div class="overtime-summary-icon green">✓</div>
+              <div>
+                <span>Approved</span>
+                <strong id="approvedApplications">0</strong>
+              </div>
+            </article>
+
+            <article class="overtime-summary-card">
+              <div class="overtime-summary-icon red">×</div>
+              <div>
+                <span>Rejected</span>
+                <strong id="rejectedApplications">0</strong>
+              </div>
+            </article>
+          </section>
+
+          <!-- APPLICATION FORM -->
+          <section class="overtime-panel">
+            <div class="overtime-panel-heading">
+              <div>
+                <h3>Submit an Overtime Application</h3>
+                <p>
+                  Complete the details below before submitting your request.
+                </p>
+              </div>
+
+              <span class="panel-heading-icon">◴</span>
+            </div>
+
+            <div class="overtime-information">
+              <span class="information-icon">i</span>
+              <p>
+                Choose <strong>Advance OT</strong> if you are requesting
+                approval before working overtime. Choose
+                <strong>Post-OT Claim</strong>
+                if you have already completed the overtime work.
+              </p>
+            </div>
+
+            <form id="overtimeForm">
+              <div class="overtime-form-grid">
+                <div class="overtime-form-group full-width">
+                  <label for="overtimeProjectSite"
+                    >Project / Site <span>*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="overtimeProjectSite"
+                    name="overtimeProjectSite"
+                    maxlength="150"
+                    placeholder="Enter the project or site where the overtime work will be performed"
+                    required
+                  />
+                  <small
+                    >Specify the assigned project or work site for this overtime
+                    application.</small
+                  >
+                </div>
+
+                <div class="overtime-form-group">
+                  <label for="overtimeType"
+                    >Application Type <span>*</span></label
+                  >
+
+                  <select id="overtimeType" name="overtimeType" required>
+                    <option value="Advance OT">
+                      Advance OT — Before working
+                    </option>
+                    <option value="Post-OT Claim">
+                      Post-OT Claim — Already completed
+                    </option>
+                  </select>
+
+                  <small id="overtimeTypeHint">
+                    Request approval before performing overtime work.
+                  </small>
+                </div>
+
+                <div class="overtime-form-group">
+                  <label for="overtimeStartDate"
+                    >Start Date <span>*</span></label
+                  >
+                  <input
+                    type="date"
+                    id="overtimeStartDate"
+                    name="overtimeStartDate"
+                    required
+                  />
+                </div>
+
+                <div class="overtime-form-group">
+                  <label for="overtimeEndDate">End Date <span>*</span></label>
+                  <input
+                    type="date"
+                    id="overtimeEndDate"
+                    name="overtimeEndDate"
+                    required
+                  />
+                </div>
+
+                <div class="overtime-form-group full-width">
+                  <div class="overtime-daily-heading">
+                    <label>Daily Overtime Schedule <span>*</span></label>
+                    <small
+                      >Select the dates when overtime will be performed, then
+                      enter each day's hours.</small
+                    >
+                  </div>
+                  <div
+                    id="overtimeDailySchedule"
+                    class="overtime-daily-schedule"
+                  >
+                    <div class="overtime-schedule-placeholder">
+                      Select a start date and end date to generate daily
+                      schedules.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="overtime-form-group full-width">
+                  <label>Requested / Actual Total Hours</label>
+                  <div class="hours-display">
+                    <strong id="calculatedHours">0.00</strong>
+                    <span>hours</span>
+                  </div>
+                  <small id="hoursDescription">
+                    Calculated from the individual daily overtime schedules.
+                  </small>
+                </div>
+
+                <div class="overtime-form-group full-width">
+                  <label for="overtimeReason"
+                    >Reason / Justification <span>*</span></label
+                  >
+
+                  <textarea
+                    id="overtimeReason"
+                    name="overtimeReason"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Explain why overtime is necessary. Include the work or task to be completed."
+                    required
+                  ></textarea>
+
+                  <div class="textarea-footer">
+                    <small
+                      >Provide a clear explanation for your application.</small
+                    >
+                    <small id="reasonCounter">0 / 1000</small>
+                  </div>
+                </div>
+
+                <div class="overtime-form-group full-width">
+                  <label for="overtimeAttachments"
+                    >Supporting Documents / Photos</label
+                  >
+                  <input
+                    type="file"
+                    id="overtimeAttachments"
+                    name="overtimeAttachments"
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    multiple
+                  />
+                  <small
+                    >Attach supporting files for administrator reference. PDF,
+                    DOC, DOCX, JPG, JPEG, and PNG are accepted. Maximum 5 files,
+                    10 MB each.</small
+                  >
+                  <div
+                    id="overtimeAttachmentList"
+                    class="overtime-attachment-list"
+                  >
+                    <p class="overtime-attachment-empty">No files attached.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="overtime-form-message" id="overtimeFormMessage"></div>
+
+              <div class="overtime-form-actions">
+                <button type="reset" class="overtime-button secondary">
+                  Clear Form
+                </button>
+
+                <button
+                  type="submit"
+                  class="overtime-button primary"
+                  id="submitOvertimeButton"
+                >
+                  Submit Application →
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <!-- APPLICATION HISTORY -->
+          <section class="overtime-panel">
+            <div class="overtime-panel-heading history-heading">
+              <div>
+                <h3>My Overtime Applications</h3>
+                <p>
+                  Review your submitted requests and administrator decisions.
+                </p>
+              </div>
+
+              <span class="history-count" id="overtimeRecordCount">
+                0 applications
+              </span>
+            </div>
+
+            <div class="overtime-filter-row">
+              <div class="overtime-search">
+                <span>⌕</span>
+                <input
+                  type="search"
+                  id="overtimeSearch"
+                  placeholder="Search by date or application type..."
+                />
+              </div>
+
+              <select id="overtimeStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Returned for Revision">
+                  Returned for Revision
+                </option>
+              </select>
+            </div>
+
+            <div class="overtime-table-wrapper">
+              <table class="overtime-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+                    <th>PROJECT / SITE</th>
+                    <th>APPLICATION</th>
+                    <th>TIME</th>
+                    <th>REQUESTED</th>
+                    <th>ACTUAL</th>
+                    <th>APPROVED</th>
+                    <th>STATUS</th>
+                    <th>REMARKS</th>
+                    <th>ACTION</th>
+                  </tr>
+                </thead>
+
+                <tbody id="overtimeTableBody"></tbody>
+              </table>
+
+              <div class="overtime-empty" id="overtimeEmpty">
+                <div>◴</div>
+                <strong>No overtime applications yet</strong>
+                <p>Your submitted applications will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- NOTICE -->
+          <section class="overtime-notice">
+            <div class="notice-icon">!</div>
+            <div>
+              <strong>Important Reminder</strong>
+              <p>
+                Submitting an overtime application does not automatically
+                authorize overtime work. Only administrator-approved hours will
+                be treated as approved overtime. Actual attendance and approved
+                overtime are recorded separately.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="main-footer">
+          <span>Attendify Employee Attendance System</span>
+          <span>Version 1.0</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="overtime.js"></script>
+  </body>
+</html>

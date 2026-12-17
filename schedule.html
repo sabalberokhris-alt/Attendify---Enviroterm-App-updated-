@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Schedule | Enviroterm Corp</title>
+
+    <!-- Shared dashboard styles -->
+    <link rel="stylesheet" href="dashboard.css" />
+
+    <!-- Schedule page styles -->
+    <link rel="stylesheet" href="schedule.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+
+    <div class="app">
+      <!-- =================================================
+           SIDEBAR
+      ================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Employee Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="myattendance.html" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span>My Attendance</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item active">
+            <span class="nav-icon">▣</span>
+            <span>My Schedule</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">◎</span>
+
+            <span>My Profile</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">⚙</span>
+
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong>Need help?</strong>
+
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =================================================
+           MAIN CONTENT
+      ================================================== -->
+
+      <main class="main-content">
+        <!-- =============================================
+             TOP HEADER
+        ============================================== -->
+
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span>Employee Portal</span>
+          </div>
+
+          <div class="header-actions">
+            <button class="notification-button" aria-label="Notifications">
+              🔔
+
+              <span class="notification-dot"></span>
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="headerAvatar">CD</div>
+
+              <div class="profile-info">
+                <strong id="headerEmployeeName"> Chris Dela Cruz </strong>
+
+                <span>Employee</span>
+              </div>
+
+              <span class="profile-arrow"> ▾ </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- =============================================
+             PAGE CONTENT
+        ============================================== -->
+
+        <div class="content-container schedule-page">
+          <!-- =========================================
+               PAGE HEADER
+          ========================================== -->
+
+          <section class="schedule-page-header">
+            <div>
+              <p class="page-label">WORK SCHEDULE</p>
+
+              <h2>My Schedule</h2>
+
+              <p class="page-description">
+                View your assigned work schedule and upcoming shifts.
+              </p>
+            </div>
+
+            <div class="schedule-date-card">
+              <span class="date-icon"> ▣ </span>
+
+              <div>
+                <span> TODAY </span>
+
+                <strong id="scheduleDate"> September 3, 2026 </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================
+               TODAY'S SCHEDULE
+          ========================================== -->
+
+          <section class="today-schedule-card">
+            <div class="today-schedule-main">
+              <div class="today-schedule-label">
+                <span class="schedule-status-dot"></span>
+
+                <span> TODAY'S SCHEDULE </span>
+              </div>
+
+              <h3 id="todayScheduleTitle">Regular Workday</h3>
+
+              <p id="todayScheduleDescription">
+                You are scheduled to work today.
+              </p>
+
+              <div class="today-shift-details">
+                <div class="shift-detail">
+                  <span class="shift-detail-icon"> ◷ </span>
+
+                  <div>
+                    <span> SHIFT HOURS </span>
+
+                    <strong id="todayShiftHours">8:00 AM – 5:00 PM</strong>
+                  </div>
+                </div>
+
+                <div class="shift-detail">
+                  <span class="shift-detail-icon"> ◷ </span>
+
+                  <div>
+                    <span> BREAK </span>
+
+                    <strong id="todayBreakHours"> 12:00 PM – 1:00 PM </strong>
+                  </div>
+                </div>
+
+                <div class="shift-detail">
+                  <span class="shift-detail-icon"> ⌖ </span>
+
+                  <div>
+                    <span> WORK LOCATION </span>
+
+                    <strong id="todayWorkLocation"> Office </strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="today-schedule-side">
+              <div class="schedule-clock-icon">◷</div>
+
+              <span> EXPECTED TIME IN </span>
+
+              <strong id="todayExpectedTime"> 8:00 AM </strong>
+            </div>
+          </section>
+
+          <!-- =========================================
+               WEEKLY SCHEDULE
+          ========================================== -->
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h3>Weekly Schedule</h3>
+                <p>Your assigned schedule for this week.</p>
+              </div>
+
+              <div class="week-range" id="weekRange"></div>
+            </div>
+
+            <div class="weekly-schedule-wrapper">
+              <div class="weekly-schedule" id="weeklySchedule"></div>
+            </div>
+          </section>
+
+          <!-- =========================================
+               SCHEDULE DETAILS
+          ========================================== -->
+
+          <section class="schedule-details-grid">
+            <!-- WORK PATTERN -->
+            <article class="schedule-info-card">
+              <div class="schedule-info-icon">▣</div>
+
+              <div>
+                <span class="schedule-info-label"> WORK PATTERN </span>
+                <strong id="workPatternValue"> Monday – Friday </strong>
+                <p>Standard five-day work week</p>
+              </div>
+            </article>
+
+            <!-- DAILY HOURS -->
+            <article class="schedule-info-card">
+              <div class="schedule-info-icon">◷</div>
+
+              <div>
+                <span class="schedule-info-label"> DAILY HOURS </span>
+
+                <strong id="dailyHoursValue"> 8 Hours </strong>
+
+                <p>Excluding meal break</p>
+              </div>
+            </article>
+
+            <!-- WORK LOCATION -->
+            <article class="schedule-info-card">
+              <div class="schedule-info-icon">⌖</div>
+
+              <div>
+                <span class="schedule-info-label"> WORK LOCATION </span>
+
+                <strong id="scheduleLocationValue"> Office </strong>
+
+                <p>Assigned office location</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- =========================================
+               UPCOMING SCHEDULE
+          ========================================== -->
+
+          <section class="section upcoming-section">
+            <div class="section-heading">
+              <div>
+                <h3>Upcoming Schedule</h3>
+
+                <p>Your next scheduled workdays.</p>
+              </div>
+            </div>
+
+            <div class="upcoming-list" id="upcomingScheduleList"></div>
+          </section>
+
+          <!-- =========================================
+               INFORMATION NOTICE
+          ========================================== -->
+
+          <section class="schedule-notice">
+            <div class="notice-icon">!</div>
+
+            <div>
+              <strong> Schedule changes </strong>
+
+              <p>
+                Your schedule is assigned by your administrator. If you need to
+                request a schedule change or notice an incorrect schedule,
+                please contact your administrator.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- =============================================
+             FOOTER
+        ============================================== -->
+
+        <footer class="main-footer">
+          <span> Attendify Employee Attendance System </span>
+
+          <span> Version 1.0 </span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================================
+         MOBILE OVERLAY
+    ====================================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="schedule.js"></script>
+  </body>
+</html>

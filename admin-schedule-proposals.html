@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Schedule Proposals | Attendify Admin</title>
+
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="admin-schedule-proposals.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><span>✓</span></div>
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Administrator Portal</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="admin.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="admin-attendance.html" class="nav-item" id="attendanceNav">
+            <span class="nav-icon">◷</span>
+            <span>Attendance</span>
+          </a>
+
+          <a href="admin-employees.html" class="nav-item" id="employeesNav">
+            <span class="nav-icon">◎</span>
+            <span>Employees</span>
+          </a>
+
+          <a href="admin-schedules.html" class="nav-item" id="schedulesNav">
+            <span class="nav-icon">▣</span>
+            <span>Schedules</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">REQUEST MANAGEMENT</p>
+
+          <a href="admin-overtime.html" class="nav-item" id="overtimeNav">
+            <span class="nav-icon">◴</span>
+            <span>Overtime Management</span>
+          </a>
+
+          <a
+            href="admin-schedule-proposals.html"
+            class="nav-item active"
+            id="scheduleProposalsNav"
+          >
+            <span class="nav-icon">⇄</span>
+            <span>Schedule Proposals</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+
+          <a href="admin-dtr.html" class="nav-item" id="dtrNav">
+            <span class="nav-icon">▤</span>
+            <span>DTR Management</span>
+          </a>
+
+          <a href="#" class="nav-item" id="reportsNav">
+            <span class="nav-icon">▧</span>
+            <span>Reports</span>
+          </a>
+
+          <a href="#" class="nav-item" id="settingsNav">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact system support.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main-content">
+        <!-- HEADER -->
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span>Administrator Portal</span>
+          </div>
+
+          <div class="header-actions">
+            <button class="notification-button" aria-label="Notifications">
+              ♧
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="adminAvatar">SA</div>
+
+              <div class="profile-info">
+                <strong id="headerAdminName">System Administrator</strong>
+                <span id="headerAdminRole">Administrator</span>
+              </div>
+
+              <span class="profile-arrow">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="content-container proposal-page">
+          <section class="proposal-intro">
+            <div>
+              <span class="eyebrow">ADMINISTRATION</span>
+              <h1>Schedule Proposals</h1>
+              <p>Review employee requests and manage schedule adjustments.</p>
+            </div>
+
+            <button class="outline-btn" id="refreshProposals" type="button">
+              ↻ Refresh
+            </button>
+          </section>
+
+          <!-- SUMMARY CARDS -->
+          <section class="proposal-stats">
+            <article class="proposal-stat">
+              <span>Pending Review</span>
+              <strong id="statPending">0</strong>
+              <small>Awaiting your decision</small>
+            </article>
+
+            <article class="proposal-stat">
+              <span>Approved</span>
+              <strong id="statApproved">0</strong>
+              <small>Accepted proposals</small>
+            </article>
+
+            <article class="proposal-stat">
+              <span>Rejected</span>
+              <strong id="statRejected">0</strong>
+              <small>Declined proposals</small>
+            </article>
+
+            <article class="proposal-stat">
+              <span>Returned</span>
+              <strong id="statReturned">0</strong>
+              <small>For employee revision</small>
+            </article>
+          </section>
+
+          <!-- PROPOSAL DIRECTORY -->
+          <section class="proposal-card">
+            <div class="proposal-card-head">
+              <div>
+                <span class="eyebrow">REQUEST DIRECTORY</span>
+                <h2>Employee Schedule Requests</h2>
+                <p>Open a proposal to inspect its details and take action.</p>
+              </div>
+            </div>
+
+            <!-- FILTERS -->
+            <div class="proposal-toolbar">
+              <input
+                id="proposalSearch"
+                type="search"
+                placeholder="Search employee, ID, or reason…"
+                aria-label="Search proposals"
+              />
+
+              <select id="proposalStatusFilter" aria-label="Filter status">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Returned">Returned</option>
+              </select>
+
+              <select id="proposalTypeFilter" aria-label="Filter type">
+                <option value="all">All Types</option>
+                <option value="Temporary">Temporary</option>
+                <option value="Recurring">Recurring</option>
+              </select>
+
+              <button class="outline-btn" id="clearProposalFilters">
+                Clear Filters
+              </button>
+            </div>
+
+            <!-- TABLE -->
+            <div class="proposal-table-wrap">
+              <table class="proposal-table">
+                <thead>
+                  <tr>
+                    <th>Employee</th>
+                    <th>Proposal Type</th>
+                    <th>Effective Period</th>
+                    <th>Submitted</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+
+                <tbody id="proposalsTableBody"></tbody>
+              </table>
+
+              <div class="proposal-empty" id="proposalsEmpty" hidden>
+                No proposals match your current filters.
+              </div>
+            </div>
+
+            <div class="proposal-footer" id="proposalRecordCount">
+              0 proposals
+            </div>
+          </section>
+
+          <p class="proposal-notice">
+            Approved recurring proposals update the employee's regular schedule.
+            Approved temporary proposals are saved separately as date-range
+            overrides.
+          </p>
+        </div>
+
+        <footer class="main-footer">
+          © 2026 Enviroterm Corporation · Attendify Administration Portal
+        </footer>
+      </main>
+
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    </div>
+
+    <!-- PROPOSAL REVIEW MODAL -->
+    <div class="review-modal" id="reviewModal" hidden>
+      <div class="review-backdrop" data-close-modal></div>
+
+      <section
+        class="review-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reviewTitle"
+      >
+        <div class="review-head">
+          <div>
+            <span class="eyebrow">PROPOSAL REVIEW</span>
+            <h2 id="reviewTitle">Schedule Proposal</h2>
+            <p id="reviewSubtitle"></p>
+          </div>
+
+          <button class="modal-close" id="closeReviewModal" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <div class="review-content">
+          <div class="review-metadata" id="reviewMetadata"></div>
+
+          <div class="review-section">
+            <h3>Current Regular Schedule</h3>
+            <div id="currentScheduleDetails"></div>
+          </div>
+
+          <div class="review-section">
+            <h3>Proposed Schedule</h3>
+            <div id="proposedScheduleDetails"></div>
+          </div>
+
+          <div class="review-section">
+            <h3>Reason</h3>
+            <p id="reviewReason"></p>
+          </div>
+
+          <div class="review-section">
+            <h3>Attachments</h3>
+            <div id="reviewAttachments"></div>
+          </div>
+
+          <div class="review-section">
+            <h3>Admin Remarks</h3>
+
+            <textarea
+              id="reviewRemarks"
+              rows="3"
+              placeholder="Required for rejection or return for revision"
+            >
+            </textarea>
+
+            <p class="form-help" id="remarksHelp">
+              Provide a clear explanation when rejecting or returning a
+              proposal.
+            </p>
+          </div>
+
+          <p class="review-message" id="reviewMessage" role="status"></p>
+        </div>
+
+        <div class="review-actions">
+          <button class="outline-btn" id="cancelReview">Close</button>
+
+          <button class="action-btn return" id="returnProposal">
+            Return for Revision
+          </button>
+
+          <button class="action-btn reject" id="rejectProposal">Reject</button>
+
+          <button class="action-btn approve" id="approveProposal">
+            Approve
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <script src="admin-schedule-proposals.js"></script>
+  </body>
+</html>

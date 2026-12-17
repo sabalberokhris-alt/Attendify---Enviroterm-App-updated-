@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Dashboard | Enviroterm Corp</title>
+
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+
+  <body>
+    <!-- =====================================================
+         APP
+    ====================================================== -->
+
+    <div class="app">
+      <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+
+            <p>Employee Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a href="myattendance.html" class="nav-item">
+            <span class="nav-icon">◷</span>
+            <span>My Attendance</span>
+          </a>
+
+          <a href="schedule.html" class="nav-item">
+            <span class="nav-icon">▣</span>
+            <span>My Schedule</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">APPLICATIONS & RECORDS</p>
+
+          <a href="overtime.html" class="nav-item">
+            <span class="nav-icon">◴</span>
+            <span>Overtime Applications</span>
+          </a>
+
+          <a href="schedule-proposals.html" class="nav-item">
+            <span class="nav-icon">⇄</span>
+            <span>Schedule Proposals</span>
+          </a>
+
+          <a href="mydtr.html" class="nav-item">
+            <span class="nav-icon">▤</span>
+            <span>My DTR</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">ACCOUNT</p>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">◎</span>
+            <span>My Profile</span>
+          </a>
+
+          <a href="#" class="nav-item">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong>Need help?</strong>
+
+              <p>Contact your administrator.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+      <main class="main-content">
+        <!-- =============================================
+                 TOP HEADER
+            ============================================== -->
+
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+
+          <div class="header-title">
+            <span> Employee Portal </span>
+          </div>
+
+          <div class="header-actions">
+            <button class="notification-button" aria-label="Notifications">
+              <!--<span class="notification-dot"></span>-->
+            </button>
+
+            <div class="header-divider"></div>
+
+            <button class="profile-button" id="profileButton">
+              <div class="avatar">CD</div>
+
+              <div class="profile-info">
+                <strong id="headerEmployeeName"> Chris </strong>
+
+                <span> Employee </span>
+              </div>
+
+              <span class="profile-arrow"> ▾ </span>
+            </button>
+          </div>
+        </header>
+
+        <!-- =============================================
+                 PAGE CONTENT
+            ============================================== -->
+
+        <div class="content-container">
+          <!-- =========================================
+                     WELCOME
+                ========================================== -->
+
+          <section class="welcome-section">
+            <div>
+              <p class="welcome-label">EMPLOYEE DASHBOARD</p>
+
+              <h2>
+                Good morning,
+                <span id="welcomeName"> Chris </span> 👋
+              </h2>
+
+              <p class="welcome-description">
+                Here's your attendance overview for today.
+              </p>
+            </div>
+
+            <div class="current-date">
+              <span class="date-icon"> ▣ </span>
+
+              <div>
+                <span> TODAY </span>
+
+                <strong id="currentDate"> September 3, 2026 </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================================
+                     ATTENDANCE HERO
+                ========================================== -->
+
+          <section class="attendance-card">
+            <div class="attendance-card-content">
+              <div class="attendance-status">
+                <div class="status-indicator">
+                  <span></span>
+                </div>
+
+                <span> ATTENDANCE STATUS </span>
+              </div>
+
+              <h3 id="attendanceTitle">You haven't timed in yet</h3>
+
+              <p id="attendanceDescription">
+                Complete your attendance verification to record your time in.
+              </p>
+
+              <button class="time-in-button" id="timeInButton">
+                <span class="button-icon"> ◷ </span>
+
+                <span> Time In Now </span>
+
+                <span class="button-arrow"> → </span>
+              </button>
+            </div>
+
+            <!-- Decorative side -->
+            <div class="attendance-decoration">
+              <div class="decoration-circle circle-large"></div>
+
+              <div class="decoration-circle circle-medium"></div>
+
+              <div class="decoration-circle circle-small"></div>
+
+              <div class="clock-decoration">◷</div>
+            </div>
+          </section>
+
+          <!-- =========================================
+                     TODAY'S SUMMARY
+                ========================================== -->
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h3>Today's Summary</h3>
+
+                <p>Your attendance activity for today.</p>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <!-- Time In -->
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon time-icon">◷</div>
+
+                  <span class="summary-label"> TIME IN </span>
+                </div>
+
+                <strong class="summary-value" id="timeInValue"> --:-- </strong>
+
+                <span class="summary-subtext" id="timeInStatus">
+                  Not recorded
+                </span>
+              </article>
+
+              <!-- Time Out -->
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon timeout-icon">◷</div>
+
+                  <span class="summary-label"> TIME OUT </span>
+                </div>
+
+                <strong class="summary-value" id="timeOutValue"> --:-- </strong>
+
+                <span class="summary-subtext"> Not recorded </span>
+              </article>
+
+              <!-- Verification -->
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon verification-icon">✓</div>
+
+                  <span class="summary-label"> VERIFICATION </span>
+                </div>
+
+                <strong
+                  class="summary-value summary-status"
+                  id="verificationValue"
+                >
+                  Pending
+                </strong>
+
+                <span class="summary-subtext" id="verificationSubtext">
+                  No submission today
+                </span>
+              </article>
+
+              <!-- Location -->
+              <article class="summary-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon location-icon">⌖</div>
+
+                  <span class="summary-label"> LOCATION </span>
+                </div>
+
+                <strong class="summary-value summary-status" id="locationValue">
+                  Not checked
+                </strong>
+
+                <span class="summary-subtext"> GPS verification </span>
+              </article>
+            </div>
+          </section>
+
+          <!-- =========================================
+     MY REQUESTS & RECORDS
+========================================== -->
+
+          <section class="section">
+            <div class="section-heading">
+              <div>
+                <h3>My Requests & Records</h3>
+                <p>
+                  Manage your applications and access your attendance records.
+                </p>
+              </div>
+            </div>
+
+            <div class="summary-grid dashboard-action-grid">
+              <!-- Overtime Applications -->
+              <a
+                href="overtime.html"
+                class="summary-card dashboard-action-card"
+              >
+                <div class="summary-card-top">
+                  <div class="summary-icon time-icon">◴</div>
+                  <span class="summary-label">OVERTIME</span>
+                </div>
+
+                <strong class="summary-value">Apply for OT</strong>
+                <span class="summary-subtext">
+                  Submit and track overtime applications.
+                </span>
+              </a>
+
+              <!-- Schedule Proposals -->
+              <a
+                href="schedule-proposals.html"
+                class="summary-card dashboard-action-card"
+              >
+                <div class="summary-card-top">
+                  <div class="summary-icon verification-icon">⇄</div>
+                  <span class="summary-label">SCHEDULE</span>
+                </div>
+
+                <strong class="summary-value">Propose a Change</strong>
+                <span class="summary-subtext">
+                  Request temporary or permanent schedule changes.
+                </span>
+              </a>
+
+              <!-- DTR -->
+              <a href="mydtr.html" class="summary-card dashboard-action-card">
+                <div class="summary-card-top">
+                  <div class="summary-icon location-icon">▤</div>
+                  <span class="summary-label">RECORDS</span>
+                </div>
+
+                <strong class="summary-value">My DTR</strong>
+                <span class="summary-subtext">
+                  Preview and download your Daily Time Record.
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- =========================================
+                     RECENT ATTENDANCE
+                ========================================== -->
+
+          <section class="section recent-section">
+            <div class="section-heading">
+              <div>
+                <h3>Recent Attendance</h3>
+
+                <p>Your latest attendance records.</p>
+              </div>
+
+              <a href="#" class="view-all"> View all → </a>
+            </div>
+
+            <div class="attendance-table-wrapper">
+              <table class="attendance-table">
+                <thead>
+                  <tr>
+                    <th>DATE</th>
+
+                    <th>TIME IN</th>
+
+                    <th>TIME OUT</th>
+
+                    <th>WORK HOURS</th>
+
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+
+                <tbody id="attendanceTableBody">
+                  <tr>
+                    <td>
+                      <strong> Sep 2, 2026 </strong>
+                    </td>
+
+                    <td>7:54 AM</td>
+
+                    <td>5:02 PM</td>
+
+                    <td>9h 08m</td>
+
+                    <td>
+                      <span class="status-badge approved"> Approved </span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <strong> Sep 1, 2026 </strong>
+                    </td>
+
+                    <td>8:01 AM</td>
+
+                    <td>5:00 PM</td>
+
+                    <td>8h 59m</td>
+
+                    <td>
+                      <span class="status-badge approved"> Approved </span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <strong> Aug 31, 2026 </strong>
+                    </td>
+
+                    <td>7:58 AM</td>
+
+                    <td>5:06 PM</td>
+
+                    <td>9h 08m</td>
+
+                    <td>
+                      <span class="status-badge approved"> Approved </span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <strong> Aug 28, 2026 </strong>
+                    </td>
+
+                    <td>8:14 AM</td>
+
+                    <td>5:01 PM</td>
+
+                    <td>8h 47m</td>
+
+                    <td>
+                      <span class="status-badge late"> Late </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- =========================================
+                     INFORMATION NOTICE
+                ========================================== -->
+
+          <section class="verification-notice">
+            <div class="notice-icon">!</div>
+
+            <div>
+              <strong> Attendance verification </strong>
+
+              <p>
+                When you time in, you'll be asked to take a selfie and allow
+                location access. Your attendance will be submitted to an
+                administrator for approval.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- =============================================
+                 FOOTER
+            ============================================== -->
+
+        <footer class="main-footer">
+          <span> Attendify Employee Attendance System </span>
+
+          <span> Version 1.0 </span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- =====================================================
+         MOBILE OVERLAY
+    ====================================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>

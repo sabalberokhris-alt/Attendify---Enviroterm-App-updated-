@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Verify Attendance | Attendify Admin</title>
+
+    <!-- EXISTING ADMIN STYLES -->
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="admin-attendance.css" />
+
+    <!-- VERIFICATION PAGE STYLES -->
+    <link rel="stylesheet" href="admin-attendance-verify.css" />
+  </head>
+
+  <body>
+    <div class="app">
+      <!-- =====================================================
+         SIDEBAR
+    ====================================================== -->
+
+      <aside class="sidebar" id="sidebar">
+        <!-- Brand -->
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Administrator Portal</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+
+          <a href="admin.html" class="nav-item">
+            <span class="nav-icon">⌂</span>
+            <span>Dashboard</span>
+          </a>
+
+          <a
+            href="admin-attendance.html"
+            class="nav-item active"
+            id="attendanceNav"
+          >
+            <span class="nav-icon">◷</span>
+            <span>Attendance</span>
+          </a>
+
+          <a href="admin-employees.html" class="nav-item" id="employeesNav">
+            <span class="nav-icon">◎</span>
+            <span>Employees</span>
+          </a>
+
+          <a href="admin-schedules.html" class="nav-item" id="schedulesNav">
+            <span class="nav-icon">▣</span>
+            <span>Schedules</span>
+          </a>
+
+          <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+
+          <a href="#" class="nav-item" id="reportsNav">
+            <span class="nav-icon">▤</span>
+            <span>Reports</span>
+          </a>
+
+          <a href="#" class="nav-item" id="settingsNav">
+            <span class="nav-icon">⚙</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact system support.</p>
+            </div>
+          </div>
+
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span>
+
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- =====================================================
+         MAIN CONTENT
+    ====================================================== -->
+
+      <main class="main-content">
+        <!-- =================================================
+           TOP HEADER
+      ================================================== -->
+
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            type="button"
+            aria-label="Open navigation"
+          >
+            ☰
+          </button>
+
+          <div class="header-spacer"></div>
+
+          <div class="header-right">
+            <div class="header-date">
+              <span id="currentDate">September 11, 2026</span>
+            </div>
+
+            <div class="header-profile">
+              <div class="admin-avatar" id="adminAvatar">AD</div>
+
+              <div class="admin-profile-text">
+                <strong id="headerAdminName"> Administrator </strong>
+
+                <span id="headerAdminRole"> System Administrator </span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- =================================================
+           VERIFICATION CONTENT
+      ================================================== -->
+
+        <div class="content-container attendance-verify-page">
+          <!-- =================================================
+             PAGE INTRO
+        ================================================== -->
+
+          <section class="verify-page-intro">
+            <div class="verify-title-area">
+              <button
+                type="button"
+                class="back-attendance-button"
+                id="backToAttendanceButton"
+              >
+                <span>←</span>
+                <span>Back to Attendance</span>
+              </button>
+
+              <span class="page-eyebrow"> ATTENDANCE REVIEW </span>
+
+              <h1>Verify Attendance</h1>
+
+              <p>
+                Review the employee's attendance submission, verification
+                evidence, and supporting information before approving or
+                rejecting the record.
+              </p>
+            </div>
+
+            <div class="verification-status-header">
+              <span class="status-label"> CURRENT STATUS </span>
+
+              <span
+                class="verification-status-badge pending"
+                id="verificationStatusBadge"
+              >
+                Pending
+              </span>
+            </div>
+          </section>
+
+          <!-- =================================================
+             LOADING / ERROR
+        ================================================== -->
+
+          <div
+            class="verification-message hidden"
+            id="verificationMessage"
+          ></div>
+
+          <!-- =================================================
+             EMPLOYEE + STATUS
+        ================================================== -->
+
+          <section class="verify-top-grid">
+            <!-- Employee Card -->
+            <article class="verify-card employee-review-card">
+              <div class="verify-card-header">
+                <div>
+                  <span class="verify-card-eyebrow"> EMPLOYEE </span>
+
+                  <h2>Employee Information</h2>
+                </div>
+              </div>
+
+              <div class="employee-review-profile">
+                <div class="employee-review-avatar" id="employeeAvatar">EM</div>
+
+                <div class="employee-review-name">
+                  <h3 id="employeeName">Employee Name</h3>
+
+                  <p id="employeeEmail">employee@example.com</p>
+                </div>
+              </div>
+
+              <div class="employee-review-details">
+                <div class="detail-item">
+                  <span>Employee ID</span>
+                  <strong id="employeeId">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>Department</span>
+                  <strong id="employeeDepartment">—</strong>
+                </div>
+
+                <div class="detail-item">
+                  <span>Position</span>
+                  <strong id="employeePosition">—</strong>
+                </div>
+              </div>
+            </article>
+
+            <!-- Verification Decision Card -->
+            <article class="verify-card decision-card">
+              <div class="verify-card-header">
+                <div>
+                  <span class="verify-card-eyebrow"> DECISION </span>
+
+                  <h2>Verification Decision</h2>
+                </div>
+              </div>
+
+              <div class="decision-content">
+                <p id="decisionDescription">
+                  This attendance submission is waiting for administrator
+                  verification.
+                </p>
+
+                <div class="decision-actions">
+                  <button
+                    type="button"
+                    class="reject-button"
+                    id="rejectAttendanceButton"
+                  >
+                    <span>×</span>
+                    <span>Reject Attendance</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="approve-button"
+                    id="approveAttendanceButton"
+                  >
+                    <span>✓</span>
+                    <span>Approve Attendance</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- =================================================
+             ATTENDANCE DETAILS
+        ================================================== -->
+
+          <section class="verify-card attendance-details-card">
+            <div class="verify-card-header">
+              <div>
+                <span class="verify-card-eyebrow"> ATTENDANCE RECORD </span>
+
+                <h2>Attendance Details</h2>
+
+                <p>Information submitted by the employee.</p>
+              </div>
+
+              <span class="record-id" id="attendanceRecordId"> — </span>
+            </div>
+
+            <div class="attendance-detail-grid">
+              <div class="attendance-detail-item">
+                <span>Date</span>
+
+                <strong id="attendanceDate"> — </strong>
+              </div>
+
+              <div class="attendance-detail-item">
+                <span>Time In</span>
+
+                <strong id="attendanceTimeIn"> — </strong>
+              </div>
+
+              <div class="attendance-detail-item">
+                <span>Time Out</span>
+
+                <strong id="attendanceTimeOut"> — </strong>
+              </div>
+
+              <div class="attendance-detail-item">
+                <span>Attendance Status</span>
+
+                <strong id="attendanceStatus"> — </strong>
+              </div>
+
+              <div class="attendance-detail-item">
+                <span>Submitted</span>
+
+                <strong id="attendanceSubmittedAt"> — </strong>
+              </div>
+
+              <div class="attendance-detail-item">
+                <span>Location Status</span>
+
+                <strong id="locationStatus"> — </strong>
+              </div>
+            </div>
+          </section>
+
+          <!-- =================================================
+             EVIDENCE
+        ================================================== -->
+
+          <section class="verify-evidence-grid">
+            <!-- Selfie -->
+            <article class="verify-card evidence-card">
+              <div class="verify-card-header">
+                <div>
+                  <span class="verify-card-eyebrow">
+                    VERIFICATION EVIDENCE
+                  </span>
+
+                  <h2>Employee Selfie</h2>
+
+                  <p>Photo captured during attendance verification.</p>
+                </div>
+              </div>
+
+              <div class="selfie-viewer">
+                <div class="selfie-placeholder" id="selfiePlaceholder">
+                  <div class="selfie-placeholder-icon">◎</div>
+
+                  <strong> No selfie available </strong>
+
+                  <p>No photo was attached to this attendance record.</p>
+                </div>
+
+                <img
+                  src=""
+                  alt="Employee attendance selfie"
+                  id="attendanceSelfie"
+                  class="attendance-selfie hidden"
+                />
+              </div>
+            </article>
+
+            <!-- Location -->
+            <article class="verify-card location-card">
+              <div class="verify-card-header">
+                <div>
+                  <span class="verify-card-eyebrow"> LOCATION </span>
+
+                  <h2>GPS Information</h2>
+
+                  <p>Location data captured during time in.</p>
+                </div>
+              </div>
+
+              <div class="location-status-box">
+                <div class="location-status-icon" id="locationStatusIcon">
+                  ✓
+                </div>
+
+                <div>
+                  <strong id="locationStatusTitle"> Location Recorded </strong>
+
+                  <span id="locationStatusDescription">
+                    GPS information was captured.
+                  </span>
+                </div>
+              </div>
+
+              <div class="location-details">
+                <div class="location-detail-item">
+                  <span>Latitude</span>
+
+                  <strong id="locationLatitude"> — </strong>
+                </div>
+
+                <div class="location-detail-item">
+                  <span>Longitude</span>
+
+                  <strong id="locationLongitude"> — </strong>
+                </div>
+
+                <div class="location-detail-item">
+                  <span>Accuracy</span>
+
+                  <strong id="locationAccuracy"> — </strong>
+                </div>
+
+                <div class="location-detail-item">
+                  <span>Captured At</span>
+
+                  <strong id="locationCapturedAt"> — </strong>
+                </div>
+              </div>
+
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="location-map-button hidden"
+                id="locationMapButton"
+              >
+                View Location on Map →
+              </a>
+            </article>
+          </section>
+
+          <!-- =================================================
+             REVIEW REMARKS
+        ================================================== -->
+
+          <section class="verify-card remarks-card">
+            <div class="verify-card-header">
+              <div>
+                <span class="verify-card-eyebrow"> ADMINISTRATOR REVIEW </span>
+
+                <h2>Review Remarks</h2>
+
+                <p>
+                  Add a note explaining your approval or rejection decision.
+                </p>
+              </div>
+            </div>
+
+            <textarea
+              id="reviewRemarks"
+              class="review-remarks"
+              rows="5"
+              maxlength="500"
+              placeholder="Enter review remarks..."
+            ></textarea>
+
+            <div class="remarks-footer">
+              <span id="remarksCounter"> 0 / 500 </span>
+
+              <span> Remarks are stored with the attendance record. </span>
+            </div>
+          </section>
+
+          <!-- =================================================
+             FINAL ACTION BAR
+        ================================================== -->
+
+          <section class="verification-action-bar">
+            <div class="action-bar-info">
+              <strong id="actionBarTitle"> Attendance Pending Review </strong>
+
+              <span id="actionBarDescription">
+                Review the submitted evidence before making a decision.
+              </span>
+            </div>
+
+            <div class="final-actions">
+              <button
+                type="button"
+                class="secondary-action-button"
+                id="cancelVerificationButton"
+              >
+                Back
+              </button>
+
+              <button
+                type="button"
+                class="reject-button"
+                id="finalRejectButton"
+              >
+                × Reject
+              </button>
+
+              <button
+                type="button"
+                class="approve-button"
+                id="finalApproveButton"
+              >
+                ✓ Approve
+              </button>
+            </div>
+          </section>
+
+          <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+          <footer class="main-footer">
+            <span>Attendify Administrator Portal</span>
+            <span>Version 1.0</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <!-- =====================================================
+       MOBILE OVERLAY
+  ====================================================== -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <script src="admin-attendance-verify.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DTR Management | Attendify Admin</title>
+    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="admin-dtr.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon"><span>✓</span></div>
+          <div class="brand-text">
+            <h1>Enviroterm Corp</h1>
+            <p>Administrator Portal</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <p class="nav-label">MAIN MENU</p>
+          <a href="admin.html" class="nav-item"
+            ><span class="nav-icon">⌂</span><span>Dashboard</span></a
+          >
+          <a href="admin-attendance.html" class="nav-item"
+            ><span class="nav-icon">◷</span><span>Attendance</span></a
+          >
+          <a href="admin-employees.html" class="nav-item"
+            ><span class="nav-icon">◎</span><span>Employees</span></a
+          >
+          <a href="admin-schedules.html" class="nav-item"
+            ><span class="nav-icon">▣</span><span>Schedules</span></a
+          >
+          <a href="admin-dtr.html" class="nav-item active"
+            ><span class="nav-icon">▤</span><span>DTR Management</span></a
+          >
+          <p class="nav-label nav-label-spaced">MANAGEMENT</p>
+          <a href="#" class="nav-item" id="reportsNav"
+            ><span class="nav-icon">▤</span><span>Reports</span></a
+          >
+          <a href="#" class="nav-item" id="settingsNav"
+            ><span class="nav-icon">⚙</span><span>Settings</span></a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="support-box">
+            <div class="support-icon">?</div>
+            <div>
+              <strong>Need help?</strong>
+              <p>Contact system support.</p>
+            </div>
+          </div>
+          <button class="logout-button" id="logoutButton">
+            <span>↪</span><span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-header">
+          <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
+          <div class="header-title"><span>Administrator Portal</span></div>
+          <div class="header-actions">
+            <button
+              class="notification-button"
+              id="notificationButton"
+              aria-label="Notifications"
+            >
+              🔔
+            </button>
+            <div class="header-divider"></div>
+            <button class="profile-button" id="profileButton">
+              <div class="avatar" id="adminAvatar">SA</div>
+              <div class="profile-info">
+                <strong id="headerAdminName">System Administrator</strong
+                ><span id="headerAdminRole">Administrator</span>
+              </div>
+              <span class="profile-arrow">▾</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="content-container admin-dtr-page">
+          <section class="page-intro">
+            <div>
+              <span class="page-eyebrow">TIMEKEEPING & REPORTS</span>
+              <h1>DTR Management</h1>
+              <p>
+                Review employee daily time records, apply authorized
+                corrections, and export reports.
+              </p>
+            </div>
+            <div class="page-date-card">
+              <span>Today</span><strong id="currentDate">—</strong>
+            </div>
+          </section>
+
+          <section class="dtr-period-panel">
+            <div class="dtr-period-heading">
+              <div>
+                <h2>Reporting Period</h2>
+                <p>
+                  Monthly view is selected by default. You can also specify a
+                  custom date range.
+                </p>
+              </div>
+              <div class="dtr-period-mode">
+                <label
+                  ><input
+                    type="radio"
+                    name="periodMode"
+                    value="month"
+                    checked
+                  />
+                  Monthly</label
+                >
+                <label
+                  ><input type="radio" name="periodMode" value="custom" />
+                  Custom range</label
+                >
+              </div>
+            </div>
+            <div class="dtr-period-fields">
+              <div class="dtr-field" id="monthField">
+                <label for="periodMonth">Month</label
+                ><input type="month" id="periodMonth" />
+              </div>
+              <div class="dtr-field custom-period-field" id="startDateField">
+                <label for="periodStart">Start date</label
+                ><input type="date" id="periodStart" />
+              </div>
+              <div class="dtr-field custom-period-field" id="endDateField">
+                <label for="periodEnd">End date</label
+                ><input type="date" id="periodEnd" />
+              </div>
+              <button
+                type="button"
+                class="dtr-button primary"
+                id="applyPeriodButton"
+              >
+                Apply Period
+              </button>
+            </div>
+            <p class="dtr-period-message" id="periodMessage" role="status"></p>
+          </section>
+
+          <section class="dtr-summary-grid">
+            <article class="dtr-summary-card">
+              <div class="dtr-summary-icon blue">◎</div>
+              <div>
+                <span>Employees</span><strong id="employeeCount">0</strong
+                ><small>In selected period</small>
+              </div>
+            </article>
+            <article class="dtr-summary-card">
+              <div class="dtr-summary-icon green">✓</div>
+              <div>
+                <span>Present Records</span><strong id="presentCount">0</strong
+                ><small>Recorded attendance</small>
+              </div>
+            </article>
+            <article class="dtr-summary-card">
+              <div class="dtr-summary-icon amber">◷</div>
+              <div>
+                <span>Late Occurrences</span><strong id="lateCount">0</strong
+                ><small>Marked late</small>
+              </div>
+            </article>
+            <article class="dtr-summary-card">
+              <div class="dtr-summary-icon red">!</div>
+              <div>
+                <span>Incomplete Logs</span
+                ><strong id="incompleteCount">0</strong
+                ><small>Missing time-in or time-out</small>
+              </div>
+            </article>
+          </section>
+
+          <section class="dtr-panel">
+            <div class="dtr-panel-heading">
+              <div>
+                <span class="section-eyebrow">EMPLOYEE RECORDS</span>
+                <h2>Employee DTR Summary</h2>
+                <p>
+                  Select an employee to inspect daily records and make
+                  authorized corrections.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="dtr-button secondary"
+                id="exportAllButton"
+              >
+                Export Company DTR · Excel
+              </button>
+            </div>
+
+            <div class="dtr-toolbar">
+              <div class="dtr-search">
+                <span>⌕</span
+                ><input
+                  type="search"
+                  id="employeeSearch"
+                  placeholder="Search employee name or ID..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="dtr-field">
+                <label for="departmentFilter">Department</label
+                ><select id="departmentFilter">
+                  <option value="all">All departments</option>
+                </select>
+              </div>
+              <div class="dtr-field">
+                <label for="employeeStatusFilter">Status</label
+                ><select id="employeeStatusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="Present">Present records</option>
+                  <option value="Late">Late records</option>
+                  <option value="Incomplete">Incomplete records</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                class="dtr-button text"
+                id="clearFiltersButton"
+              >
+                Clear filters
+              </button>
+            </div>
+
+            <div class="dtr-table-wrap">
+              <table class="dtr-table">
+                <thead>
+                  <tr>
+                    <th>EMPLOYEE</th>
+                    <th>DEPARTMENT</th>
+                    <th>PRESENT</th>
+                    <th>LATE</th>
+                    <th>WORK HOURS</th>
+                    <th>OVERTIME</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="employeeSummaryBody"></tbody>
+              </table>
+              <div class="dtr-empty" id="employeeEmpty">
+                <div>▤</div>
+                <h3>No employee records found</h3>
+                <p>Try changing the reporting period or filters.</p>
+              </div>
+            </div>
+            <div class="dtr-table-footer">
+              <span id="employeeRecordCount">0 employees</span>
+            </div>
+          </section>
+
+          <section class="dtr-notice">
+            <div class="notice-icon">i</div>
+            <div>
+              <strong>Attendance corrections are audited</strong>
+              <p>
+                Corrections are stored separately from the original attendance
+                submission. Each change requires a reason and records the
+                administrator and timestamp. Approved overtime is taken from the
+                overtime approval records.
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <footer class="main-footer">
+          <span>Attendify Employee Attendance System</span
+          ><span>Version 1.0</span>
+        </footer>
+      </main>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Employee DTR detail modal -->
+    <div class="dtr-modal-backdrop" id="dtrDetailBackdrop"></div>
+    <section
+      class="dtr-modal dtr-detail-modal"
+      id="dtrDetailModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailEmployeeName"
+    >
+      <div class="dtr-modal-header">
+        <div>
+          <span class="section-eyebrow">EMPLOYEE DAILY TIME RECORD</span>
+          <h2 id="detailEmployeeName">Employee DTR</h2>
+          <p id="detailEmployeeMeta">—</p>
+        </div>
+        <button
+          type="button"
+          class="dtr-modal-close"
+          data-close-detail
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <div class="dtr-detail-actions">
+        <div class="dtr-detail-period" id="detailPeriodLabel">—</div>
+        <div class="dtr-action-buttons">
+          <button
+            type="button"
+            class="dtr-button secondary"
+            id="exportEmployeeButton"
+          >
+            Export Excel
+          </button>
+          <button
+            type="button"
+            class="dtr-button primary"
+            id="printEmployeeButton"
+          >
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+      <div class="dtr-detail-stats" id="detailStats"></div>
+      <div class="dtr-table-wrap detail-table-wrap">
+        <table class="dtr-table detail-table">
+          <thead>
+            <tr>
+              <th>DATE</th>
+              <th>SCHEDULE</th>
+              <th>TIME IN</th>
+              <th>TIME OUT</th>
+              <th>WORK HOURS</th>
+              <th>OVERTIME</th>
+              <th>STATUS</th>
+              <th>REMARKS</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody id="detailRecordsBody"></tbody>
+        </table>
+        <div class="dtr-empty" id="detailEmpty">
+          <h3>No records for this period</h3>
+          <p>
+            There are no attendance entries for this employee in the selected
+            period.
+          </p>
+        </div>
+      </div>
+      <div class="dtr-correction-history">
+        <h3>Correction History</h3>
+        <div id="correctionHistoryList" class="correction-history-list">
+          <p>No corrections recorded for this employee in this period.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin-only correction modal -->
+    <div
+      class="dtr-modal-backdrop correction-backdrop"
+      id="correctionBackdrop"
+    ></div>
+    <section
+      class="dtr-modal correction-modal"
+      id="correctionModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="correctionTitle"
+    >
+      <div class="dtr-modal-header">
+        <div>
+          <span class="section-eyebrow">ADMINISTRATOR ACTION</span>
+          <h2 id="correctionTitle">Revise Attendance Record</h2>
+          <p id="correctionRecordMeta">—</p>
+        </div>
+        <button
+          type="button"
+          class="dtr-modal-close"
+          id="closeCorrectionButton"
+          aria-label="Close"
+        >
+          ×
+        </button>
+      </div>
+      <form id="correctionForm">
+        <div class="dtr-original-values" id="originalValues"></div>
+        <div class="dtr-form-grid">
+          <label class="dtr-field"
+            ><span>Attendance status</span
+            ><select id="correctionStatus">
+              <option>Present</option>
+              <option>Late</option>
+              <option>Absent</option>
+            </select></label
+          >
+          <label class="dtr-field"
+            ><span>Time-in</span><input type="time" id="correctionTimeIn"
+          /></label>
+          <label class="dtr-field"
+            ><span>Time-out</span><input type="time" id="correctionTimeOut"
+          /></label>
+          <label class="dtr-field"
+            ><span>Approved overtime (hours)</span
+            ><input
+              type="number"
+              id="correctionOvertime"
+              min="0"
+              max="24"
+              step="0.25"
+              value="0"
+            /><small
+              >Use this only for a manual DTR adjustment. Approved overtime
+              applications remain the primary source.</small
+            ></label
+          >
+          <label class="dtr-field full"
+            ><span>Remarks</span
+            ><textarea
+              id="correctionRemarks"
+              rows="2"
+              maxlength="500"
+              placeholder="Optional note shown on the DTR"
+            ></textarea>
+          </label>
+          <label class="dtr-field full"
+            ><span>Reason for correction <b>*</b></span
+            ><textarea
+              id="correctionReason"
+              rows="3"
+              maxlength="1000"
+              placeholder="Explain why this record needs to be revised..."
+              required
+            ></textarea>
+          </label>
+        </div>
+        <p class="dtr-form-message" id="correctionMessage" role="status"></p>
+        <div class="dtr-modal-actions">
+          <button
+            type="button"
+            class="dtr-button secondary"
+            id="cancelCorrectionButton"
+          >
+            Cancel</button
+          ><button type="submit" class="dtr-button primary">
+            Save correction
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <script src="admin-dtr.js"></script>
+  </body>
+</html>

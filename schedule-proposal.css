@@ -1,0 +1,776 @@
+/* Attendify employee schedule proposals — inherits dashboard.css typography and shell */
+
+.proposal-page {
+  max-width: 1400px;
+}
+
+.proposal-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.proposal-page-header h2 {
+  margin: 0 0 8px;
+  color: #17324d;
+  font-size: 28px;
+}
+
+.proposal-page-header .page-description {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.proposal-header-note {
+  display: flex;
+  gap: 12px;
+  max-width: 370px;
+  padding: 14px 16px;
+  background: #eaf5ff;
+  border: 1px solid #d5e9fa;
+  border-radius: 11px;
+}
+
+.proposal-header-note > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1769aa;
+  color: #fff;
+  font-weight: 700;
+}
+
+.proposal-header-note strong {
+  display: block;
+  color: #17324d;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.proposal-header-note p {
+  margin: 0;
+  color: #60758a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.proposal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 20px;
+  align-items: start;
+}
+
+.proposal-card,
+.side-info-card {
+  background: #fff;
+  border: 1px solid #dce7f0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(20, 65, 100, 0.035);
+}
+
+.proposal-card {
+  padding: 23px;
+  margin-bottom: 22px;
+}
+
+.proposal-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.proposal-card-heading h3,
+.side-info-card h3 {
+  margin: 0 0 5px;
+  color: #17324d;
+  font-size: 17px;
+}
+
+.proposal-card-heading p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+
+.required-note {
+  font-size: 11px;
+  color: #8493a2;
+}
+
+.form-section {
+  padding: 19px 0;
+  border-top: 1px solid #edf2f6;
+}
+
+.form-section h4 {
+  margin: 0 0 15px;
+  color: #17324d;
+  font-size: 13px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #40566b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field b {
+  color: #d14b4b;
+}
+
+.field input,
+.field select,
+.field textarea,
+.compact-select,
+.shift-row input,
+.shift-row select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  border: 1px solid #d6e1ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #334e68;
+  padding: 10px 11px;
+  font: 12px Arial, sans-serif;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.shift-row input:focus,
+.shift-row select:focus {
+  border-color: #6ba7d5;
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.09);
+}
+
+.field small {
+  color: #8795a3;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.full-field {
+  margin-top: 15px;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+
+.section-heading-row h4 {
+  margin-bottom: 5px;
+}
+
+.section-heading-row p {
+  margin: 0;
+  color: #81909e;
+  font-size: 11px;
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: #1769aa;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shift-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.shift-row {
+  display: grid;
+  grid-template-columns: 75px minmax(80px, 1fr) minmax(80px, 1fr) 12px minmax(
+      80px,
+      1fr
+    );
+  gap: 6px;
+  align-items: center;
+  padding: 9px;
+  background: #f8fbfd;
+  border: 1px solid #e8eff5;
+  border-radius: 9px;
+}
+
+.shift-row strong {
+  font-size: 11px;
+  color: #40566b;
+}
+
+.shift-row input,
+.shift-row select {
+  padding: 8px 6px;
+  font-size: 10px;
+}
+
+.shift-row span {
+  text-align: center;
+  color: #8493a2;
+  font-size: 10px;
+}
+
+.break-grid {
+  max-width: 480px;
+  margin-top: 15px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 18px;
+}
+
+.primary-button,
+.secondary-button {
+  height: 40px;
+  padding: 0 17px;
+  border-radius: 8px;
+  font: 700 12px Arial, sans-serif;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 1px solid #1769aa;
+  background: #1769aa;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(23, 105, 170, 0.14);
+}
+
+.primary-button:hover {
+  background: #0d4f83;
+}
+
+.secondary-button {
+  border: 1px solid #d6e1ea;
+  background: #fff;
+  color: #52677a;
+}
+
+.form-message {
+  min-height: 16px;
+  margin: 10px 0 0;
+  text-align: right;
+  font-size: 11px;
+  color: #27764c;
+}
+
+.form-message.error {
+  color: #bd4545;
+}
+
+.attachment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.attachment-chip {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: #eef5fa;
+  color: #49647a;
+  font-size: 10px;
+}
+
+.proposal-side {
+  display: grid;
+  gap: 15px;
+}
+
+.side-info-card {
+  padding: 19px;
+}
+
+.side-info-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 13px;
+  border-radius: 9px;
+  background: #eaf5ff;
+  color: #1769aa;
+  font-weight: 700;
+}
+
+.side-info-card ol {
+  list-style: none;
+  counter-reset: steps;
+  padding: 0;
+  margin: 17px 0 0;
+}
+
+.side-info-card li {
+  counter-increment: steps;
+  position: relative;
+  padding: 0 0 17px 34px;
+}
+
+.side-info-card li:before {
+  content: counter(steps);
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #eaf5ff;
+  color: #1769aa;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.side-info-card li b {
+  display: block;
+  color: #40566b;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.side-info-card li span,
+.muted-info p {
+  display: block;
+  color: #81909e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.muted-info {
+  background: #f8fbfd;
+}
+
+.muted-info p {
+  margin: 8px 0 0;
+}
+
+.submissions-card {
+  padding: 22px;
+}
+
+.compact-select {
+  width: auto;
+  min-width: 130px;
+  padding: 8px 10px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.proposal-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.proposal-table th {
+  padding: 12px 10px;
+  text-align: left;
+  background: #f6f9fb;
+  color: #718096;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.proposal-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #edf2f6;
+  color: #52677a;
+  font-size: 11px;
+  vertical-align: top;
+}
+
+.proposal-table td:first-child {
+  font-weight: 700;
+  color: #1769aa;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #edf2f6;
+  color: #60758a;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pill.pending {
+  background: #fff5df;
+  color: #9a6a12;
+}
+
+.status-pill.approved {
+  background: #e7f6ed;
+  color: #287448;
+}
+
+.status-pill.rejected {
+  background: #fdecec;
+  color: #ad4242;
+}
+
+.status-pill.returned-for-revision {
+  background: #eaf2ff;
+  color: #3267a4;
+}
+
+.empty-state {
+  padding: 32px 15px;
+  text-align: center;
+  color: #8493a2;
+}
+
+.empty-state span {
+  display: block;
+  font-size: 25px;
+  color: #a8bac9;
+  margin-bottom: 8px;
+}
+
+.empty-state strong {
+  display: block;
+  color: #52677a;
+  font-size: 12px;
+}
+
+.empty-state p {
+  margin: 5px 0 0;
+  font-size: 11px;
+}
+
+@media (max-width: 1050px) {
+  .proposal-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .proposal-side {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .proposal-page-header {
+    display: block;
+  }
+
+  .proposal-header-note {
+    margin-top: 15px;
+    max-width: none;
+  }
+
+  .proposal-card {
+    padding: 16px;
+  }
+
+  .form-grid,
+  .shift-grid,
+  .proposal-side {
+    grid-template-columns: 1fr;
+  }
+
+  .shift-row {
+    grid-template-columns: 65px minmax(65px, 1fr) minmax(65px, 1fr) 10px minmax(
+        65px,
+        1fr
+      );
+    gap: 4px;
+  }
+
+  .shift-row input,
+  .shift-row select {
+    font-size: 9px;
+  }
+
+  .proposal-card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .section-heading-row {
+    flex-direction: column;
+  }
+
+  .form-actions {
+    flex-wrap: wrap;
+  }
+
+  .form-actions button {
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   DASHBOARD DESIGN CONSISTENCY
+========================================================= */
+
+.proposal-page {
+  max-width: 1400px;
+}
+
+/* Page heading */
+.proposal-page-header h2 {
+  color: var(--text-dark);
+  font-size: 28px;
+  letter-spacing: -0.7px;
+}
+
+.proposal-page-header .page-description {
+  color: var(--text-medium);
+  font-size: 12px;
+}
+
+.page-label {
+  margin-bottom: 7px;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* Proposal cards */
+.proposal-card,
+.side-info-card {
+  border-color: var(--border);
+  border-radius: 13px;
+  box-shadow: none;
+}
+
+.proposal-card-heading h3,
+.side-info-card h3 {
+  color: var(--text-dark);
+  font-size: 16px;
+  letter-spacing: -0.2px;
+}
+
+.proposal-card-heading p {
+  color: var(--text-light);
+  font-size: 10px;
+}
+
+/* Form typography */
+.form-section h4 {
+  color: var(--text-dark);
+  font-size: 13px;
+}
+
+.field {
+  color: var(--text-medium);
+  font-size: 11px;
+}
+
+.field small {
+  color: var(--text-light);
+  font-size: 9px;
+}
+
+/* Inputs */
+.field input,
+.field select,
+.field textarea,
+.compact-select,
+.shift-row input,
+.shift-row select {
+  border-color: var(--border);
+  border-radius: 8px;
+  color: var(--text-dark);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.shift-row input:focus,
+.shift-row select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.09);
+}
+
+/* Weekly schedule */
+.shift-row {
+  background: #f9fbfc;
+  border-color: var(--border);
+  border-radius: 9px;
+}
+
+.shift-row strong {
+  color: var(--text-medium);
+}
+
+/* Buttons */
+.primary-button {
+  border-color: var(--primary);
+  background: var(--primary);
+  border-radius: 9px;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.primary-button:hover {
+  background: var(--primary-dark);
+}
+
+.secondary-button {
+  border-color: var(--border);
+  border-radius: 9px;
+  font-family: inherit;
+  transition: var(--transition);
+}
+
+.secondary-button:hover {
+  background: var(--background);
+}
+
+/* Information cards */
+.side-info-icon {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.side-info-card li:before {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Proposal table */
+.proposal-table th {
+  background: #f9fbfc;
+  color: var(--text-light);
+  font-size: 8px;
+  letter-spacing: 0.8px;
+}
+
+.proposal-table td {
+  border-color: #edf1f4;
+  color: var(--text-medium);
+  font-size: 10px;
+}
+
+.proposal-table td:first-child {
+  color: var(--primary);
+}
+
+.submissions-card {
+  padding: 22px;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+  .proposal-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .proposal-page-header h2 {
+    font-size: 23px;
+  }
+
+  .proposal-page-header .page-description {
+    font-size: 11px;
+  }
+}
+/* =========================================================
+   RETURNED PROPOSAL REVISION
+========================================================= */
+
+.revision-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  border: 1px solid #f0d49b;
+  border-left: 4px solid #c8831d;
+  border-radius: 10px;
+  background: #fff8eb;
+}
+
+.revision-notice[hidden] {
+  display: none;
+}
+
+.revision-notice strong {
+  display: block;
+  color: #80520e;
+  margin-bottom: 6px;
+}
+
+.revision-notice p {
+  margin: 0;
+  color: #765c32;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+#cancelRevisionButton {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #80520e;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.revise-proposal-button {
+  padding: 7px 12px;
+  border: 1px solid #1769aa;
+  border-radius: 7px;
+  background: #eaf5ff;
+  color: #1769aa;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.revise-proposal-button:hover {
+  background: #1769aa;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .revision-notice {
+    flex-direction: column;
+  }
+}

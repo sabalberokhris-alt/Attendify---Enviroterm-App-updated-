@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Create Account | Enviroterm Corp.</title>
+
+    <link rel="stylesheet" href="register.css" />
+  </head>
+
+  <body>
+    <main class="login-page">
+      <div class="background-shape shape-one"></div>
+      <div class="background-shape shape-two"></div>
+
+      <section class="login-card">
+        <!-- BRAND -->
+
+        <div class="brand">
+          <div class="brand-icon">
+            <span>✓</span>
+          </div>
+
+          <div class="brand-text">
+            <h1>Enviroterm Corp.</h1>
+
+            <p>Employee Attendance System</p>
+          </div>
+        </div>
+
+        <!-- HEADING -->
+
+        <div class="login-heading">
+          <h2>Create account</h2>
+
+          <p>Register using your official employee information.</p>
+        </div>
+
+        <!-- REGISTRATION FORM -->
+
+        <form id="registerForm" class="login-form">
+          <!-- EMPLOYEE ID -->
+
+          <div class="form-group">
+            <label for="employeeId"> Employee ID </label>
+
+            <div class="input-wrapper">
+              <span class="input-icon"> ID </span>
+
+              <input
+                type="text"
+                id="employeeId"
+                placeholder="Enter your employee ID"
+                autocomplete="off"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- FIRST NAME -->
+
+          <div class="form-group">
+            <label for="firstName"> First Name </label>
+
+            <div class="input-wrapper">
+              <span class="input-icon"> A </span>
+
+              <input
+                type="text"
+                id="firstName"
+                placeholder="Enter your first name"
+                autocomplete="given-name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- LAST NAME -->
+
+          <div class="form-group">
+            <label for="lastName"> Last Name </label>
+
+            <div class="input-wrapper">
+              <span class="input-icon"> A </span>
+
+              <input
+                type="text"
+                id="lastName"
+                placeholder="Enter your last name"
+                autocomplete="family-name"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- PASSWORD -->
+
+          <div class="form-group">
+            <label for="password"> Create Password </label>
+
+            <div class="input-wrapper">
+              <span class="input-icon"> ••• </span>
+
+              <input
+                type="password"
+                id="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+              />
+
+              <button type="button" class="password-toggle" id="passwordToggle">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <!-- CONFIRM PASSWORD -->
+
+          <div class="form-group">
+            <label for="confirmPassword"> Confirm Password </label>
+
+            <div class="input-wrapper">
+              <span class="input-icon"> ••• </span>
+
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm your password"
+                autocomplete="new-password"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- MESSAGE -->
+
+          <div class="form-message" id="formMessage" role="alert"></div>
+
+          <!-- REGISTER -->
+
+          <button type="submit" class="login-button" id="registerButton">
+            <span class="button-text"> Create Account </span>
+
+            <span class="button-loader"></span>
+          </button>
+        </form>
+
+        <!-- LOGIN LINK -->
+
+        <div class="register-link-container">
+          <span> Already have an account? </span>
+
+          <a href="index.html"> Sign in </a>
+        </div>
+
+        <!-- FOOTER -->
+
+        <div class="login-footer">
+          <p>
+            Your employee information must match the official company record.
+          </p>
+
+          <span> © 2026 Attendify </span>
+        </div>
+      </section>
+    </main>
+
+    <script src="employees.js"></script>
+    <script src="register.js"></script>
+  </body>
+</html>
